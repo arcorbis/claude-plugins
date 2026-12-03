@@ -7,6 +7,12 @@
   },
   "plugins": [
     {
+      "name": "arcorbis-workflow",
+      "description": "Skills for the issue workflow of the arcorbis repositories: read an issue with its context, and record a decision where it lasts.",
+      "author": { "name": "arcorbis", "url": "https://github.com/arcorbis" },
+      "source": "./plugins/arcorbis-workflow"
+    },
+    {
       "name": "gh-stack",
       "description": "Skill for the gh-stack GitHub CLI extension: stacked pull requests, from creation to merge.",
       "license": "MIT",
