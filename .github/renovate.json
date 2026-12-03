@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "baseBranchPatterns": [
+    "develop"
+  ],
+  "dependencyDashboard": {
+    "enabled": false
+  },
+  "minimumReleaseAge": "3 days",
+  "semanticCommits": "enabled",
+  "rangeStrategy": "pin",
+  "packageRules": [
+    {
+      "description": "The workflow actions update together, pinned by exact tag.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "actions",
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "actions"
+    },
+    {
+      "description": "The shared actions of the organization update without delay.",
+      "matchPackageNames": [
+        "arcorbis/actions"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "The Claude Code binary only runs in the CI.",
+      "matchManagers": [
+        "npm"
+      ],
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "claude-code"
+    }
+  ]
+}
