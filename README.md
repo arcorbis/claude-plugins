@@ -20,6 +20,8 @@ Claude Code offers to install the enabled plugins when a person trusts the folde
 
 ## Plugins
 
-| Plugin | Source | Pin |
-|---|---|---|
-| `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT | `v0.3.0`, `2a49e6751238633db504655d8a8eba3e433e827d` |
+| Plugin | Source |
+|---|---|
+| `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
+
+`.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.
