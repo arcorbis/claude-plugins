@@ -17,3 +17,11 @@ A repository enables the marketplace in its `.claude/settings.json`, pinned by r
 ```
 
 Claude Code offers to install the enabled plugins when a person trusts the folder.
+
+## Plugins
+
+| Plugin | Source |
+|---|---|
+| `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
+
+`.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.

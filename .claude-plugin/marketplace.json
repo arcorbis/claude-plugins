@@ -1,0 +1,24 @@
+{
+  "name": "arcorbis",
+  "description": "Agent skills shared by the repositories of the arcorbis organization, and the third-party plugins they use, each pinned by tag and commit.",
+  "owner": {
+    "name": "arcorbis",
+    "url": "https://github.com/arcorbis"
+  },
+  "plugins": [
+    {
+      "name": "gh-stack",
+      "description": "Skill for the gh-stack GitHub CLI extension: stacked pull requests, from creation to merge.",
+      "license": "MIT",
+      "author": { "name": "GitHub", "url": "https://github.com/github" },
+      "homepage": "https://github.com/github/gh-stack",
+      "source": {
+        "source": "github",
+        "repo": "github/gh-stack",
+        "ref": "v0.3.0",
+        "sha": "2a49e6751238633db504655d8a8eba3e433e827d"
+      },
+      "strict": false
+    }
+  ]
+}
