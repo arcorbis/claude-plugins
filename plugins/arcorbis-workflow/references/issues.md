@@ -1,6 +1,6 @@
 # GitHub commands: issues
 
-Calls on issues: reading and commenting. `REPO` is the repository of the issue ([Notes](basics.md#notes)). Limits: [Rate limits](basics.md#rate-limits).
+Calls on issues: reading, creating, editing, linking and commenting. `REPO` is the repository of the issue ([Notes](basics.md#notes)). Limits: [Rate limits](basics.md#rate-limits).
 
 ## Read an issue
 
@@ -44,6 +44,106 @@ gh api graphql -F number="$NUMBER" -f query='
     repository(owner: "<owner>", name: "<repo>") {
       issue(number: $number) { parent { number title state repository { nameWithOwner } } }
     }
+  }'
+```
+
+## List the sub-issues of an issue
+
+```
+gh api "repos/$REPO/issues/$NUMBER/sub_issues" --jq '.[] | {number, id, state, title, repository_url}'
+```
+
+A sub-issue can belong to another repository: `repository_url` tells which.
+
+GraphQL fallback:
+
+```
+gh api graphql -F number="$NUMBER" -f query='
+  query($number: Int!) {
+    repository(owner: "<owner>", name: "<repo>") {
+      issue(number: $number) { subIssues(first: 50) { nodes { number state title repository { nameWithOwner } } } }
+    }
+  }'
+```
+
+## Create an issue
+
+```
+AGENT=$(gh api user --jq .login)
+gh api "repos/$REPO/issues" -f title="$TITLE" -F body=@"$FILE" \
+  -f 'labels[]=enhancement' -F milestone="$MILESTONE_NUMBER" -f "assignees[]=$AGENT" \
+  --jq '{number, id, node_id, html_url}'
+```
+
+| Variable | Value |
+|---|---|
+| `TITLE` | the title the form gives |
+| `FILE` | the body, written to a file |
+| `labels[]` | one `-f` per label: the label of the kind and the type label |
+| `MILESTONE_NUMBER` | the number of the GitHub milestone in `REPO` ([Find a GitHub milestone](milestones.md#find-a-github-milestone)); omitted for a kind that carries none |
+| `assignees[]` | only when the issue is taken at once |
+
+`id` is the numeric id that [Add a sub-issue](#add-a-sub-issue) needs. `node_id` is the id the GraphQL calls need.
+
+GraphQL fallback, with the ids read by `gh api "repos/$REPO" --jq .node_id`, the label list `gh api "repos/$REPO/labels" --paginate --jq '.[] | {name, node_id}'` and the milestone list `gh api "repos/$REPO/milestones?state=all" --paginate --jq '.[] | {number, title, node_id}'`; leave out the `-f` of what is not set:
+
+```
+gh api graphql -f repository="$REPO_ID" -f title="$TITLE" -F body=@"$FILE" \
+  -f 'labels[]=LABEL_ID' -f milestone="$MILESTONE_ID" -f 'assignees[]=ASSIGNEE_ID' -f query='
+  mutation($repository: ID!, $title: String!, $body: String, $labels: [ID!], $milestone: ID, $assignees: [ID!]) {
+    createIssue(input: {repositoryId: $repository, title: $title, body: $body,
+      labelIds: $labels, milestoneId: $milestone, assigneeIds: $assignees}) {
+      issue { id number url }
+    }
+  }'
+```
+
+## Edit an issue
+
+```
+gh api -X PATCH "repos/$REPO/issues/$NUMBER" -F body=@"$FILE"
+```
+
+Also takes `-f title=`, `-F milestone=` and `-f 'labels[]='` (the set replaces the current one).
+
+GraphQL fallback, with `ISSUE_ID` the node id:
+
+```
+gh api graphql -f issue="$ISSUE_ID" -F body=@"$FILE" -f query='
+  mutation($issue: ID!, $body: String) {
+    updateIssue(input: {id: $issue, body: $body}) { clientMutationId }
+  }'
+```
+
+## Assign an issue
+
+```
+gh api "repos/$REPO/issues/$NUMBER/assignees" -f "assignees[]=$AGENT"
+```
+
+GraphQL fallback, with `ISSUE_ID` and `ASSIGNEE_ID` node ids:
+
+```
+gh api graphql -f issue="$ISSUE_ID" -f assignee="$ASSIGNEE_ID" -f query='
+  mutation($issue: ID!, $assignee: ID!) {
+    addAssigneesToAssignable(input: {assignableId: $issue, assigneeIds: [$assignee]}) { clientMutationId }
+  }'
+```
+
+## Add a sub-issue
+
+```
+gh api "repos/$PARENT_REPO/issues/$PARENT/sub_issues" -F sub_issue_id="$CHILD_ID"
+```
+
+`PARENT_REPO` is the repository of the parent. `CHILD_ID` is the numeric `id` of the child from [Create an issue](#create-an-issue), not its number. The child can belong to another repository.
+
+GraphQL fallback, with the node ids of both issues:
+
+```
+gh api graphql -f parent="$PARENT_ID" -f child="$CHILD_NODE_ID" -f query='
+  mutation($parent: ID!, $child: ID!) {
+    addSubIssue(input: {issueId: $parent, subIssueId: $child}) { clientMutationId }
   }'
 ```
 
