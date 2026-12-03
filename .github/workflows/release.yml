@@ -1,0 +1,39 @@
+name: Release
+on:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release-please:
+    name: release-please
+    runs-on: ubuntu-latest
+    outputs:
+      pull-request-number: ${{ steps.release.outputs.pull-request-number }}
+    steps:
+      - name: Release
+        id: release
+        uses: arcorbis/actions/release@v1.1.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+  merge:
+    name: merge the release pull request
+    needs: release-please
+    if: needs.release-please.outputs.pull-request-number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+    steps:
+      - name: Merge
+        uses: arcorbis/actions/merge-release@v1.1.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          pull-request-number: ${{ needs.release-please.outputs.pull-request-number }}
