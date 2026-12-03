@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "arcorbis-workflow",
-      "description": "Skills for the issue workflow of the arcorbis repositories: read an issue with its context, and record a decision where it lasts.",
+      "description": "Skills for the issue workflow of the arcorbis repositories: read an issue with its context, record a decision where it lasts, create issues and plan epics.",
       "author": { "name": "arcorbis", "url": "https://github.com/arcorbis" },
       "source": "./plugins/arcorbis-workflow"
     },

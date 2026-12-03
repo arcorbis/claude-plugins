@@ -33,6 +33,10 @@ The project URL is the one value with no default. A skill resolves it in this or
 | Issue sections | Tests section | Heading that lists the expected test cases of a step. | `read-issue` |
 | Issue sections | Acceptance section | Heading that holds the acceptance test of a parent issue. | `read-issue` |
 | Issue sections | Scope section | Heading that lists the files and symbols a step changes. | `read-issue` |
+| Issue forms | Forms directory, Form, Title, Body, Repository of a kind | Where the forms are, the form and title of each kind, how the body is written, and which repository holds each kind. | `create-issue`, `plan-epic` |
+| Milestones | Title, Scope, Carried by, Closing step, Epic shape | The GitHub milestone title form, the repositories that hold one, and the closing step of each milestone per epic shape. | `plan-epic` |
+| Planning | WSJF, WSJF components, WSJF score, Grooming, Questions, Order, Design approval, Writes | How an epic is scored, groomed and ordered, and how the owner approves designs. | `plan-epic` |
+| Project | Auto-add | Whether the project adds a new issue by itself. `none` when an agent adds each item. | `create-issue` |
 | Labels | Type labels | The labels that state the kind of change. | `read-issue` |
 | Rules | Rules document | Path of the document that holds the binding rules of the repository. | `read-issue`, `persist-decision` |
 | Rules | Rule delivery | How a rule that outlasts an issue reaches the rules document or the document it governs. | `persist-decision` |

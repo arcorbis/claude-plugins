@@ -78,6 +78,25 @@ gh api graphql -F number="$NUMBER" -f query='
   }'
 ```
 
+## Add an item to the project
+
+Only when the project does not add issues by itself.
+
+```
+gh api "/orgs/$OWNER/projectsV2/$PROJECT/items" -f type=Issue -F id="$CONTENT_ID" --jq .id
+```
+
+`CONTENT_ID` is the numeric `id` of the issue (or of the pull request, with `type=PullRequest`). The call returns the item id.
+
+GraphQL fallback, with `PROJECT_ID` and `CONTENT_NODE_ID` node ids:
+
+```
+gh api graphql -f project="$PROJECT_ID" -f content="$CONTENT_NODE_ID" -f query='
+  mutation($project: ID!, $content: ID!) {
+    addProjectV2ItemById(input: {projectId: $project, contentId: $content}) { item { id } }
+  }'
+```
+
 ## Set status and size
 
 ```
@@ -94,7 +113,7 @@ jq -n --argjson statusField "$STATUS_FIELD" --arg statusOption "$STATUS_OPTION" 
 | `ITEM_ID` | item id, from the items list |
 | `STATUS_NAME`, `OPTION_NAME` | the Status field and the option name that the workflow values give for the wanted role |
 
-To set the Size in the same call, add a second entry to `fields` with the Size field id and option id, read the same way. A kind that carries no Size, per the section Issue kinds, gets the Status entry only.
+To set the Size in the same call, add a second entry to `fields` with the Size field id and option id, read the same way: `{id: $sizeField, value: $sizeOption}`. A kind that carries no Size, per the section Issue kinds, gets the Status entry only.
 
 GraphQL fallback, with `PROJECT_ID`, the field ids and the option ids from the GraphQL form of [Read the fields of the project](#read-the-fields-of-the-project) and `ITEM_ID` from the GraphQL form of [Read the items of the project](#read-the-items-of-the-project):
 
@@ -104,5 +123,25 @@ gh api graphql -f project="$PROJECT_ID" -f item="$ITEM_ID" \
   mutation($project: ID!, $item: ID!, $statusField: ID!, $statusOption: String!) {
     updateProjectV2ItemFieldValue(input: {projectId: $project, itemId: $item,
       fieldId: $statusField, value: {singleSelectOptionId: $statusOption}}) { clientMutationId }
+  }'
+```
+
+## Set the WSJF of an epic
+
+```
+WSJF_FIELD=$(jq '.[] | select(.name == "WSJF") | .id' <<<"$FIELDS")
+jq -n --argjson field "$WSJF_FIELD" --argjson score "$SCORE" '{fields: [{id: $field, value: $score}]}' |
+  gh api -X PATCH "/orgs/$OWNER/projectsV2/$PROJECT/items/$ITEM_ID" --input -
+```
+
+`SCORE` is the number the epic computes, with a dot as its decimal mark; `null` clears the field. The field name is the one the contract gives.
+
+GraphQL fallback, with `PROJECT_ID` and `WSJF_FIELD` from the GraphQL form of [Read the fields of the project](#read-the-fields-of-the-project):
+
+```
+gh api graphql -f project="$PROJECT_ID" -f item="$ITEM_ID" -f field="$WSJF_FIELD" -F score="$SCORE" -f query='
+  mutation($project: ID!, $item: ID!, $field: ID!, $score: Float!) {
+    updateProjectV2ItemFieldValue(input: {projectId: $project, itemId: $item,
+      fieldId: $field, value: {number: $score}}) { clientMutationId }
   }'
 ```
