@@ -31,3 +31,11 @@ gh api "repos/$REPO/milestones" -f title="$TITLE" --jq .number
 ```
 
 REST only: GraphQL has no mutation for it. When REST is limited, wait as in [Rate limits](basics.md#rate-limits). Create it once per repository: a repeated call creates no second milestone but fails with a validation error, and the state file of the plan records the number.
+
+## Close a GitHub milestone
+
+```
+gh api -X PATCH "repos/$REPO/milestones/$MILESTONE_NUMBER" -f state=closed
+```
+
+Close it once `open_issues` from [Find a GitHub milestone](#find-a-github-milestone) is 0, in each repository that holds a step of the milestone. REST only: GraphQL has no mutation for it. When REST is limited, wait as in [Rate limits](basics.md#rate-limits).
