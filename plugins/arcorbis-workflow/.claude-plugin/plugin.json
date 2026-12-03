@@ -1,0 +1,12 @@
+{
+  "name": "arcorbis-workflow",
+  "version": "0.0.0",
+  "description": "Agent skills for the issue workflow of the arcorbis repositories: read an issue with its context, and record a decision where it lasts.",
+  "author": {
+    "name": "arcorbis",
+    "url": "https://github.com/arcorbis"
+  },
+  "homepage": "https://github.com/arcorbis/claude-plugins",
+  "repository": "https://github.com/arcorbis/claude-plugins",
+  "license": "LicenseRef-All-Rights-Reserved"
+}

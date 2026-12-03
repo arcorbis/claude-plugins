@@ -22,6 +22,7 @@ Claude Code offers to install the enabled plugins when a person trusts the folde
 
 | Plugin | Source |
 |---|---|
+| `arcorbis-workflow` | [`plugins/arcorbis-workflow`](plugins/arcorbis-workflow), this repository, all rights reserved |
 | `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
 
-`.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.
+`arcorbis-workflow` follows the release tag of the marketplace. `.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.
