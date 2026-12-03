@@ -1,6 +1,23 @@
 # GitHub commands: project
 
-Calls on the project named in `docs/workflow.md`: its fields, its items, and the Status and Size an agent sets. `OWNER`, `PROJECT` and the project path: [Notes](basics.md#notes). Limits: [Rate limits](basics.md#rate-limits).
+Calls on the project that the contract resolves: its fields, its items, and the Status and Size an agent sets. `OWNER`, `PROJECT` and the project path: [Notes](basics.md#notes). Limits: [Rate limits](basics.md#rate-limits).
+
+## Find the project of a repository
+
+Used when `docs/workflow.md` gives no Project URL. The project is the one that a recent issue of the repository already belongs to.
+
+```
+gh api graphql -f query='
+  query {
+    repository(owner: "<owner>", name: "<repo>") {
+      issues(first: 5, orderBy: {field: CREATED_AT, direction: DESC}) {
+        nodes { number projectItems(first: 5) { nodes { project { number url owner { __typename ... on Organization { login } ... on User { login } } } } } }
+      }
+    }
+  }' --jq '.data.repository.issues.nodes[] | {number, projects: [.projectItems.nodes[].project | {number, url, owner: .owner.login}]}'
+```
+
+Take the project that most of the issues share and that an organization owns. State the URL used and that it was read from the issues. When no issue belongs to a project, there is no project: stop.
 
 ## Read the fields of the project
 
@@ -27,7 +44,7 @@ STATUS_FIELD=$(jq -r --arg field "$STATUS_NAME" '.data.organization.projectV2.fi
 STATUS_OPTION=$(jq -r --arg field "$STATUS_NAME" --arg option "$OPTION_NAME" '.data.organization.projectV2.fields.nodes[] | select(.name == $field) | .options[] | select(.name == $option) | .id' <<<"$FIELDS")
 ```
 
-`STATUS_NAME` and `OPTION_NAME` come from the sections Status and Size of `docs/workflow.md`. The Size field is read the same way.
+`STATUS_NAME` and `OPTION_NAME` come from the sections Status and Size of the workflow values (defaults, then `docs/workflow.md`). The Size field is read the same way.
 
 ## Read the items of the project
 
@@ -75,7 +92,7 @@ jq -n --argjson statusField "$STATUS_FIELD" --arg statusOption "$STATUS_OPTION" 
 |---|---|
 | `FIELDS` | result of [Read the fields of the project](#read-the-fields-of-the-project), read once per run |
 | `ITEM_ID` | item id, from the items list |
-| `STATUS_NAME`, `OPTION_NAME` | the Status field and the option name that `docs/workflow.md` gives for the wanted role |
+| `STATUS_NAME`, `OPTION_NAME` | the Status field and the option name that the workflow values give for the wanted role |
 
 To set the Size in the same call, add a second entry to `fields` with the Size field id and option id, read the same way. A kind that carries no Size, per the section Issue kinds, gets the Status entry only.
 

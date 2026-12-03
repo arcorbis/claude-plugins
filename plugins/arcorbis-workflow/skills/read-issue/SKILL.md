@@ -8,7 +8,7 @@ Read-only: no comment, no Status change, no file edit.
 
 ## Steps
 
-1. Read `docs/workflow.md` of the current repository: the sections Project, Status, Size, Issue kinds and Issue sections ([contract](../../docs/workflow-data.md)). When the file or a section is missing, stop and tell the owner which one. Take no value from another repository or from memory.
+1. Read the [defaults](../../docs/workflow-defaults.md), then `docs/workflow.md` of the current repository when it exists; a value there replaces the default ([contract](../../docs/workflow-data.md)). Resolve the project as the contract states, and say which project was used and where it came from. Stop only when no project is found. Take no value from another repository or from memory.
 2. Read the issue and its comments ([command](../../references/issues.md#read-an-issue)). Name each issue by its repository and number: the hierarchy and the dependencies cross repositories of the same project.
 3. Read its parent ([command](../../references/issues.md#read-the-parent-of-an-issue)). The answer carries `repository_url`: take the owner and the repository of the parent from it, then read the parent and its comments in that repository, then its own parent the same way, up to the top kind of the hierarchy in Issue kinds.
 4. Read every issue under the dependencies section named in Issue sections the same way. A dependency is written `owner/repo#n`, or `#n` for the current repository. Read its pull request in the repository of the dependency, and whether it is merged ([command](../../references/pull-requests.md#find-the-pull-requests-of-an-issue)).
@@ -29,5 +29,5 @@ Answer with these sections and nothing else.
 | Tests expected | The cases and literals of the tests section named in Issue sections, or the acceptance test of a parent issue |
 
 Add each parent issue in one line, with the Status and Size of the issue. A contradiction between
-the issue and the rules document named in `docs/workflow.md` or the code is stated as open, never
+the issue and the rules document named in the workflow values or the code is stated as open, never
 resolved silently.

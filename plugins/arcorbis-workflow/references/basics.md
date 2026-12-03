@@ -1,6 +1,6 @@
 # GitHub commands: basics
 
-Calls run against the current repository and the project named in its `docs/workflow.md`. REST comes first. GraphQL (`gh api graphql`, and the `gh issue`, `gh pr` and `gh project` subcommands, which call it) is used only where REST has no endpoint or is rate limited. `gh run list` is REST.
+Calls run against the current repository and the project that the contract resolves. REST comes first. GraphQL (`gh api graphql`, and the `gh issue`, `gh pr` and `gh project` subcommands, which call it) is used only where REST has no endpoint or is rate limited. `gh run list` is REST.
 
 ## Notes
 
@@ -13,7 +13,7 @@ Calls run against the current repository and the project named in its `docs/work
 | Read with `-f` or `-F` | needs `-X GET`; without it `gh api` sends a POST |
 | Scope | the project sections need the `project` scope (`gh auth status`) |
 | `REPO` | `<owner>/<repo>` of the issue read. The current repository is `$(gh repo view --json nameWithOwner --jq .nameWithOwner)`. A parent or a dependency can belong to another repository of the project. |
-| `OWNER`, `PROJECT` | the owner login and the number in the Project URL of `docs/workflow.md` |
+| `OWNER`, `PROJECT` | the owner login and the number in the project the contract resolves |
 | Project path | `/orgs/$OWNER/projectsV2/$PROJECT` for an organization project, `/users/$OWNER/projectsV2/$PROJECT` for a user project |
 
 ## Rate limits

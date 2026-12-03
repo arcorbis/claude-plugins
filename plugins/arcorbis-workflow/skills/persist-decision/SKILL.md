@@ -6,7 +6,7 @@ description: 'Records an answer of the owner where it lasts, as one short commen
 
 ## Steps
 
-1. Read `docs/workflow.md` of the current repository: the sections Project, Status, Issue kinds, Rules and Comments ([contract](../../docs/workflow-data.md)). When the file or a section is missing, stop and tell the owner which one. Take no value from another repository or from memory.
+1. Read the [defaults](../../docs/workflow-defaults.md), then `docs/workflow.md` of the current repository when it exists; a value there replaces the default ([contract](../../docs/workflow-data.md)). Resolve the project as the contract states, and say which project was used and where it came from. Stop only when no project is found. Take no value from another repository or from memory.
 2. Identify the issue the answer concerns, among the kinds of Issue kinds. A question on a parent issue goes there; one on a child goes on the child.
 3. Post one comment of three lines at most ([command](../../references/issues.md#comment-on-an-issue)). State the meaning of the decision, not the owner's words. The comment follows the format of the section Comments.
 
