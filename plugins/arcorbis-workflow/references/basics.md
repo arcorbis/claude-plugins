@@ -6,12 +6,13 @@ Calls run against the current repository and the project named in its `docs/work
 
 | Note | Rule |
 |---|---|
-| `{owner}`, `{repo}` | `gh api` fills them from the current repository. A GraphQL query writes them out as `<owner>` and `<repo>`. |
+| `{owner}`, `{repo}` | `gh api` fills them from the current repository. A GraphQL query writes them out as `<owner>` and `<repo>`. They are the current repository only: an issue of another repository uses `REPO`. |
 | `-F key=@file` | sends a file as the value |
 | `-F` | types numbers and booleans; a numeric-looking id goes with `-f` |
 | `-f` | sends a string; `-f 'key[]=value'` adds an array element |
 | Read with `-f` or `-F` | needs `-X GET`; without it `gh api` sends a POST |
 | Scope | the project sections need the `project` scope (`gh auth status`) |
+| `REPO` | `<owner>/<repo>` of the issue read. The current repository is `$(gh repo view --json nameWithOwner --jq .nameWithOwner)`. A parent or a dependency can belong to another repository of the project. |
 | `OWNER`, `PROJECT` | the owner login and the number in the Project URL of `docs/workflow.md` |
 | Project path | `/orgs/$OWNER/projectsV2/$PROJECT` for an organization project, `/users/$OWNER/projectsV2/$PROJECT` for a user project |
 

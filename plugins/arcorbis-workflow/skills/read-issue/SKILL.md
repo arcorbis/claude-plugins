@@ -9,10 +9,10 @@ Read-only: no comment, no Status change, no file edit.
 ## Steps
 
 1. Read `docs/workflow.md` of the current repository: the sections Project, Status, Size, Issue kinds and Issue sections ([contract](../../docs/workflow-data.md)). When the file or a section is missing, stop and tell the owner which one. Take no value from another repository or from memory.
-2. Read the issue and its comments ([command](../../references/issues.md#read-an-issue)).
-3. Read its parent ([command](../../references/issues.md#read-the-parent-of-an-issue)), then the parent's parent, each with its comments, up to the top kind of the hierarchy in Issue kinds.
-4. Read every issue under the dependencies section named in Issue sections the same way, and whether its pull request is merged ([command](../../references/pull-requests.md#find-the-pull-requests-of-an-issue)).
-5. Read the Status and Size of each issue read, from one list of the project's items ([command](../../references/project.md#read-the-items-of-the-project)).
+2. Read the issue and its comments ([command](../../references/issues.md#read-an-issue)). Name each issue by its repository and number: the hierarchy and the dependencies cross repositories of the same project.
+3. Read its parent ([command](../../references/issues.md#read-the-parent-of-an-issue)). The answer carries `repository_url`: take the owner and the repository of the parent from it, then read the parent and its comments in that repository, then its own parent the same way, up to the top kind of the hierarchy in Issue kinds.
+4. Read every issue under the dependencies section named in Issue sections the same way. A dependency is written `owner/repo#n`, or `#n` for the current repository. Read its pull request in the repository of the dependency, and whether it is merged ([command](../../references/pull-requests.md#find-the-pull-requests-of-an-issue)).
+5. Read the Status and Size of each issue read, from one list of the project's items, matched on repository and number ([command](../../references/project.md#read-the-items-of-the-project)).
 6. Read the files and symbols the issue names, only far enough to confirm they exist.
 
 ## Brief
@@ -24,7 +24,7 @@ Answer with these sections and nothing else.
 | What to do | Goal and scope in three lines at most |
 | Decided | Each decision as recorded, with its issue and comment |
 | Open or blocked | Unanswered questions, a Status with the role blocked or needs decision, a dependency not merged |
-| Dependencies | Each issue number, its state and Status, and whether its pull request is merged |
+| Dependencies | Each issue as `owner/repo#n`, its state and Status, and whether its pull request is merged |
 | Files named | Paths and symbols from the scope, each marked as existing or missing |
 | Tests expected | The cases and literals of the tests section named in Issue sections, or the acceptance test of a parent issue |
 

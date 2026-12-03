@@ -15,6 +15,6 @@ description: 'Records an answer of the owner where it lasts, as one short commen
    Effect: <what changes in the scope, the design or the rule>.
    ```
 
-4. When the answer settles an issue whose Status has the role blocked or needs decision, set the Status the contract gives for the next role ([command](../../references/project.md#set-status-and-size)). In a session that cannot reach the project, post the comment that the section Comments gives for a project change.
+4. Set the Status by this rule ([command](../../references/project.md#set-status-and-size)). A decision that unblocks the issue moves it to the role ready. A decision that leaves a question to the owner moves it to the role needs decision. Any other decision changes no Status. In a session that cannot reach the project, post the comment that the section Comments gives for a project change.
 5. When the rule applies to every later change, deliver it as the section Rules states: a docs change to the rules document or to the document it governs, as a step of the current work or as a pull request of its own that the owner approves.
 6. Write no project fact to local agent memory. Memory holds the owner's working preferences only.

@@ -34,12 +34,14 @@ STATUS_OPTION=$(jq -r --arg field "$STATUS_NAME" --arg option "$OPTION_NAME" '.d
 ```
 gh api -X GET "/orgs/$OWNER/projectsV2/$PROJECT/items" --paginate -F per_page=100 \
   -f "fields[]=$STATUS_FIELD" -f "fields[]=$SIZE_FIELD" \
-  --jq ".[] | select(.content.number == $NUMBER)"
+  --jq ".[] | select(.content.number == $NUMBER and .content.repository_url == \"https://api.github.com/repos/$REPO\")"
 ```
 
-`STATUS_FIELD` and `SIZE_FIELD` are the field ids of [Read the fields of the project](#read-the-fields-of-the-project). Run once per run; drop the `--jq` filter to keep every item and pick each by number. An item holds `id` (the item id that [Set status and size](#set-status-and-size) needs), `content_type` (`Issue` or `PullRequest`), `content.number` and `fields`.
+A project holds the issues of several repositories: the number alone matches an item of each. The filter takes the repository too.
 
-GraphQL fallback (the item is read from its issue; for a pull request replace `issue(number: $number)` by `pullRequest(number: $number)`; `project.number` tells the project's item apart from another's):
+`STATUS_FIELD` and `SIZE_FIELD` are the field ids of [Read the fields of the project](#read-the-fields-of-the-project). Run once per run; drop the `--jq` filter to keep every item and pick each by number. An item holds `id` (the item id that [Set status and size](#set-status-and-size) needs), `content_type` (`Issue` or `PullRequest`), `content.number`, `content.repository_url` and `fields`. A single-select value is read with `.fields[] | {name, value: .value.name.raw}`.
+
+GraphQL fallback (the item is read from its issue; for a pull request replace `issue(number: $number)` by `pullRequest(number: $number)`; `project.number` tells the project's item apart from another's; `<owner>` and `<repo>` are those of the issue):
 
 ```
 gh api graphql -F number="$NUMBER" -f query='

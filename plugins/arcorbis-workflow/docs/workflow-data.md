@@ -32,7 +32,7 @@ Below the table, a second table maps each role to the name of an option. The rol
 | `needs decision` | `Needs decision` | a design or a question waits for the owner | the agent |
 | `done` | `Done` | closed | the project workflows |
 
-`read-issue` reports the roles `blocked` and `needs decision` as open points. `persist-decision` moves an issue from one of them to the role it names in the effect line, usually `in progress` or `ready`.
+`read-issue` reports the roles `blocked` and `needs decision` as open points. `persist-decision` moves an issue to the role `ready` when the decision unblocks it, and to the role `needs decision` when the decision leaves a question to the owner. Any other decision changes no Status.
 
 ### Size
 
@@ -59,7 +59,7 @@ The headings of an issue body that the skills read.
 
 | Key | Meaning | Example | Read by |
 |---|---|---|---|
-| Dependencies section | Heading that lists the issues a step depends on. | `Depends on` | `read-issue` |
+| Dependencies section | Heading that lists the issues a step depends on, each as `owner/repo#n`, or `#n` for the repository of the step. | `Depends on` | `read-issue` |
 | Tests section | Heading that lists the expected test cases of a step. | `Tests written first` | `read-issue` |
 | Acceptance section | Heading that holds the acceptance test of a parent issue. | `Acceptance test` | `read-issue` |
 | Scope section | Heading that lists the files and symbols a step changes. | `Scope` | `read-issue` |
