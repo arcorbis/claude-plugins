@@ -27,3 +27,20 @@ jobs:
         run: |
           "$RUNNER_TEMP/actionlint"
           uvx zizmor==1.33.1 --offline .github
+      - name: Install Claude Code
+        run: |
+          version=2.1.331
+          curl -fsSL -o "$RUNNER_TEMP/claude" "https://downloads.claude.ai/claude-code-releases/$version/linux-x64/claude"
+          echo "4c00839cf46beb2b38ec310105f2d538f7f9321fe46c636299b74bcab94626b1  $RUNNER_TEMP/claude" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/claude"
+          "$RUNNER_TEMP/claude" --version
+      - name: Validate the marketplace and the plugins
+        run: |
+          shopt -s nullglob
+          claude="$RUNNER_TEMP/claude"
+          if [ -f .claude-plugin/marketplace.json ]; then
+            "$claude" plugin validate . --strict
+          fi
+          for dir in plugins/*/; do
+            "$claude" plugin validate "$dir" --strict
+          done
