@@ -163,3 +163,22 @@ gh api graphql -f subject="$ISSUE_ID" -F body=@"$FILE" -f query='
     addComment(input: {subjectId: $subject, body: $body}) { clientMutationId }
   }'
 ```
+
+## Close an issue
+
+A step closes by itself when its pull request merges into the default branch. This command closes a step that did not, a milestone issue and an epic.
+
+```
+gh api "repos/$REPO/issues/$NUMBER/comments" -f body="Merged in #$PR."
+gh api -X PATCH "repos/$REPO/issues/$NUMBER" -f state=closed -f state_reason=completed
+```
+
+GraphQL fallback (the closing line and the closure in one document), with `ISSUE_ID` the node id:
+
+```
+gh api graphql -f issue="$ISSUE_ID" -f body="Merged in #$PR." -f query='
+  mutation($issue: ID!, $body: String!) {
+    addComment(input: {subjectId: $issue, body: $body}) { clientMutationId }
+    closeIssue(input: {issueId: $issue, stateReason: COMPLETED}) { clientMutationId }
+  }'
+```

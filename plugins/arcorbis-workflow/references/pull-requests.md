@@ -34,3 +34,75 @@ gh api graphql -F number="$NUMBER" -f query='
     }
   }'
 ```
+
+## Create a pull request
+
+`gh stack submit --auto --open` creates the pull requests of a stack. For a branch outside a stack:
+
+```
+gh api "repos/$REPO/pulls" -f title="$TITLE" -F body=@"$FILE" -f head="$BRANCH" -f base="$BASE" \
+  --jq '{number, id, node_id, html_url}'
+```
+
+GraphQL fallback, with `REPO_ID` the node id of the repository:
+
+```
+gh api graphql -f repository="$REPO_ID" -f title="$TITLE" -F body=@"$FILE" -f head="$BRANCH" -f base="$BASE" -f query='
+  mutation($repository: ID!, $title: String!, $body: String, $head: String!, $base: String!) {
+    createPullRequest(input: {repositoryId: $repository, baseRefName: $base, headRefName: $head,
+      title: $title, body: $body}) {
+      pullRequest { id number url }
+    }
+  }'
+```
+
+## Label a pull request
+
+```
+gh api -X PATCH "repos/$REPO/issues/$PR" -f 'labels[]=enhancement' -F milestone="$MILESTONE_NUMBER"
+```
+
+The label set replaces the current one. The milestone is the number of the GitHub milestone in `REPO`.
+
+GraphQL fallback, with `PR_ID`, `LABEL_ID` and `MILESTONE_ID` node ids:
+
+```
+gh api graphql -f pr="$PR_ID" -f 'labels[]=LABEL_ID' -f milestone="$MILESTONE_ID" -f query='
+  mutation($pr: ID!, $labels: [ID!], $milestone: ID) {
+    updatePullRequest(input: {pullRequestId: $pr, labelIds: $labels, milestoneId: $milestone}) { clientMutationId }
+  }'
+```
+
+## Edit a pull request
+
+```
+gh api -X PATCH "repos/$REPO/pulls/$PR" -f title="$TITLE" -F body=@"$FILE"
+```
+
+GraphQL fallback, with `PR_ID`:
+
+```
+gh api graphql -f pr="$PR_ID" -f title="$TITLE" -F body=@"$FILE" -f query='
+  mutation($pr: ID!, $title: String, $body: String) {
+    updatePullRequest(input: {pullRequestId: $pr, title: $title, body: $body}) { clientMutationId }
+  }'
+```
+
+## Bring develop into main
+
+The branches are those of the Release flow: `develop` and `main` by default.
+
+```
+gh api "repos/$REPO/pulls" -f title="chore: bring develop into main" -F body=@"$FILE" \
+  -f head=develop -f base=main --jq '{number, html_url}'
+```
+
+The owner merges it with the merge method of the Release flow, by a merge commit by default, because release-please reads each commit and a squash leaves one `chore` and no release. `--delete-branch` is never passed: the head is `develop`.
+
+## Read the CI run
+
+```
+gh run list --branch "$BRANCH" --limit 5
+```
+
+`gh run list` is REST. `gh pr checks` shows nothing after a cancelled run.

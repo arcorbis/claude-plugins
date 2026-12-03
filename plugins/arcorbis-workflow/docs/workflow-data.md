@@ -46,11 +46,14 @@ The project URL is the one value with no default. A skill resolves it in this or
 | Agents | Gate command | The command that must pass before a change is done. | `take-step` |
 | Agents | Brief items | The items of the brief an implementer receives. | `take-step` |
 | Agents | Mutation testing | Whether and how a test is tried by mutation. | `take-step` |
-| Agents | Stacking | The tool that stacks branches. | `take-step` |
 | Agents | Codex path | Optional. The document that describes how Codex implements a labelled step, and the label. `none` without Codex. | `take-step` |
+| Agents | Implementer limits, Report items, Review list | The limits of the implementer, the items of its report and the review list of the orchestrator. | `take-step` |
+| Step delivery | Start, Approved design, Stack, First branch, Next branches, Branch name, Direct push, Commit, Push, Pull request body, Pull request fields, Status, Merge, Heavy runs | How a step goes from the role `ready` to a pull request, and who merges. | `take-step` |
+| Hard rules | one list | What a skill never does. A repository can add to the list, not remove from it. | every skill |
+| Milestone closing | Closes when, Closing line, Closes, Epic, Milestone table | When and how a milestone and an epic close. | `close-milestone` |
 | Release | Release flow | How a closed milestone reaches a release: the branches, the merge method and the release tool. | `close-milestone` |
 
-The sections Agents and Release are read by skills that a later change adds to this plugin. `read-issue` and `persist-decision` do not read them.
+The sections Agents, Step delivery, Milestone closing and Release are read by `take-step` and `close-milestone`. `read-issue` and `persist-decision` do not read them.
 
 ## Roles of the Status
 

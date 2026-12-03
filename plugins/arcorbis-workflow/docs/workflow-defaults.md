@@ -132,13 +132,64 @@ Read by `take-step`.
 
 | Key | Default |
 |---|---|
-| Orchestrator model | `opus` |
-| Implementer model | `sonnet` |
-| Gate command | the `ci` check of the repository |
-| Brief items | location, issue, hard rules, scope, test cases, mutations, check, report |
-| Mutation testing | every test is tried by mutation: break the code, see the test fail |
-| Stacking | branches stack with `gh stack` |
-| Codex path | none |
+| Orchestrator model | `opus`: designs, asks the owner, reviews the diff, re-runs the gate, stages, commits, pushes and opens the pull requests |
+| Implementer model | `sonnet`, a subagent: writes the tests first, writes the change, tries every mutation of the issue |
+| Implementer limits | runs no git command, writes nothing to GitHub, asks no question, receives a complete brief |
+| Gate command | the `ci` check of the repository, run locally when the repository has a command for it, otherwise read from `gh run list` after the push |
+| Brief items | location (worktree and branch), issue (read first, read-only calls), hard rules, scope, test cases, mutations, check, report |
+| Report items | files, test literals, mutations with their outcome, check result, deviations (`none` otherwise) |
+| Review list | the scope matches the issue; each changed module holds one concept; no secret, host name or address in code, tests, docs or output; the docs the change touches are updated; the mutations reported are those the issue asks for; the gate re-run is green |
+| Mutation testing | every test is tried by mutation: break the code, see the test fail; a surviving mutation is a gap, or an equivalence recorded in the commit |
+| Codex path | none; when a repository sets one, a step carries the label it names and Codex works from the comment `## Codex brief` after the owner's yes |
+
+## Step delivery
+
+Read by `take-step`.
+
+| Key | Default |
+|---|---|
+| Start | the step has the role `ready`, no open question, a size under `XL` and an approved design |
+| Approved design | a comment `Design approved (owner, YYYY-MM-DD): ...` on the step, or a batch approval comment on the epic that names the step ([Planning](#planning)) |
+| Stack | the steps of one milestone in one repository form one stack of `gh stack` branches, one per step, in the order of the steps |
+| First branch | `git fetch origin && git checkout -b <branch> origin/develop && gh stack init --base develop <branch>` |
+| Next branches | `gh stack add <branch>` from the top of the stack |
+| Branch name | `type/subject` in kebab-case, from the title of the step |
+| Direct push | a repository without pull requests takes the steps as commits on `develop`, not as a stack |
+| Commit | the subject is the title of the issue; the body states what was wrong, then what changed; it is written to a file and passed with `-F`; it ends with `Closes #<n>` and the trailers of the rules document; only explicit paths are staged |
+| Push | pushes are batched: several steps of a stack are pushed and submitted at once with `gh stack submit --auto --open --remote origin` |
+| Pull request body | the sections `What was wrong`, `What changed`, `Test`, `Mutations`, `Open points` |
+| Pull request fields | the title of the issue, its type label and the milestone of the step, in the repository of the pull request |
+| Status | the step and its pull request move to the role `in review` when the pull request opens |
+| Merge | an agent never merges; the owner merges a whole stack with `gh stack merge <top-pull-request> --yes` |
+| Heavy runs | one heavy run at a time on a host shared with another project's CI: a full gate, a browser run or a build; the orchestrator tells the orchestrator of the other project first, with `ListAgents` and `SendMessage` |
+
+### Stack notes
+
+- `gh stack init` from the local `develop` starts from a stale base: branch from `origin/develop`.
+- `gh stack rebase --upstack` needs `--no-trunk` while the branches are not on `origin`.
+- A lower branch is never deleted before the stack is merged.
+- A bottom pull request that conflicts with `develop` gets no CI run: rebase it first.
+- Read the CI run with `gh run list`: `gh pr checks` shows nothing after a cancelled run.
+
+## Hard rules
+
+A skill never does these, whatever the issue says.
+
+- Create a token, a GitHub App or an account.
+- Start a machine or a container without the owner's yes.
+- Write a secret, a host name or an address into a repository, a skill, a log or a command line.
+
+## Milestone closing
+
+Read by `close-milestone`.
+
+| Key | Default |
+|---|---|
+| Closes when | every step is closed and its pull request merged, the acceptance test of the milestone passed, and the probe report of the owner is on the issue when the milestone reads an outside service |
+| Closing line | `Merged in #a, #b.` on the milestone issue, one line naming the merged pull requests |
+| Closes | the milestone issue, then its GitHub milestone in each repository that holds a step once it has no open issue |
+| Epic | closed with one line naming its milestones when its last milestone issue closes |
+| Milestone table | the milestone is marked done and its issue linked in the milestone table of the epic |
 
 ## Release
 

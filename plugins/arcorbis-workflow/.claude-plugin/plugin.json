@@ -1,7 +1,7 @@
 {
   "name": "arcorbis-workflow",
   "version": "0.0.0",
-  "description": "Agent skills for the issue workflow of the arcorbis repositories: read an issue with its context, record a decision where it lasts, create issues and plan epics.",
+  "description": "Agent skills for the issue workflow of the arcorbis repositories: read an issue with its context, record a decision where it lasts, create issues, plan epics, take steps and close milestones.",
   "author": {
     "name": "arcorbis",
     "url": "https://github.com/arcorbis"
