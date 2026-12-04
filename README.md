@@ -17,3 +17,12 @@ A repository enables the marketplace in its `.claude/settings.json`, pinned by r
 ```
 
 Claude Code offers to install the enabled plugins when a person trusts the folder.
+
+## Plugins
+
+| Plugin | Source |
+|---|---|
+| `arcorbis-workflow` | [`plugins/arcorbis-workflow`](plugins/arcorbis-workflow), this repository, all rights reserved |
+| `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
+
+`arcorbis-workflow` follows the release tag of the marketplace. `.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.
