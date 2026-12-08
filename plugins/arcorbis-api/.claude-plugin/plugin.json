@@ -1,6 +1,6 @@
 {
   "name": "arcorbis-api",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "The HTTP API rules of the arcorbis repositories: resources and verbs, custom actions, long operations, search, concurrency, idempotency, errors, the resource template, the contract and data access.",
   "author": {
     "name": "arcorbis",
