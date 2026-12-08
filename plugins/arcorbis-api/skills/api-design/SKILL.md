@@ -8,38 +8,39 @@ These rules bind every HTTP API of the organization. A design or a review checks
 
 ## 1. Resources and verbs
 
-- Collections are plural nouns under `/api/v1/`, and every path ends with a slash.
-- `GET /<collection>/` lists, paged. `QUERY /<collection>/` searches (section 4). `POST /<collection>/` creates and answers `201` with `Location` and `ETag`. `Location` is built by reverse resolution from a URL name per collection, never hard-coded. An idempotent replay answers the `ETag` of the stored snapshot.
-- `GET /<collection>/{id}/` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history.
+- Collections are plural nouns under `/api/v1`. No path ends with a slash: `/api/v1/accounts`, never `/api/v1/accounts/`.
+- `GET /<collection>` lists, paged. `QUERY /<collection>` searches (section 4). `POST /<collection>` creates and answers `201` with `Location` and `ETag`. `Location` is built by reverse resolution from a URL name per collection, never hard-coded. An idempotent replay answers the `ETag` of the stored snapshot.
+- `GET /<collection>/{id}` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history.
 - A hard delete exists only in the admin, never in the API.
 - There is no `PUT`.
 - Public ids are opaque. A database primary key never appears in a path or a body.
 
 ## 2. Custom actions
 
-- A verb that is not create, read, update or delete is a custom action, sent with `POST`:
-  - on one item: `POST /<collection>/{id}/<verb>/`;
-  - on the collection: `POST /<collection>/<verb>/`.
+- A verb that is not create, read, update or delete is a custom action, sent with `POST`, its verb after a colon (AIP-136):
+  - on one item: `POST /<collection>/{id}:<verb>`, for example `POST /accounts/{id}:restore`;
+  - on the collection: `POST /<collection>:<verb>`, for example `POST /transactions:import`.
+- A verb is never a path segment: `/<collection>/{id}/<verb>` and `/<collection>/<verb>` are not used.
 - Examples: `import`, `synchronize`, `restore`, `confirm`, `undo`. HTTP has no undelete verb: restoring a soft-deleted item is the action `restore`.
 - References: Google AIP-136 (custom methods) and AIP-164 (soft delete).
 
 ## 3. Long operations
 
 - An action that finishes at once answers `200`.
-- A long action answers `202 Accepted` with `Location: /api/v1/operations/{id}/`.
-- `GET /api/v1/operations/{id}/` returns `status` (`pending`, `running`, `succeeded` or `failed`), and a `result` link or a `problem`.
+- A long action answers `202 Accepted` with `Location: /api/v1/operations/{id}`.
+- `GET /api/v1/operations/{id}` returns `status` (`pending`, `running`, `succeeded` or `failed`), and a `result` link or a `problem`.
 - A second start while the same operation runs answers that running operation instead of starting another.
 - Reference: Google AIP-151.
 
 ## 4. Search
 
-- Search uses the HTTP `QUERY` method on the collection: `QUERY /<collection>/`, with a JSON body:
+- Search uses the HTTP `QUERY` method on the collection: `QUERY /<collection>`, with a JSON body:
   - `q`: the text search;
   - `filters`: an object of declared field filters, for example `date_after`, `amount_min` or `include_retired`;
   - `sort`: a list of declared fields, with `-` for descending;
   - `limit` and `cursor`.
 - The answer has the same page shape as `GET` of the collection. The cursor carries the query.
-- `GET /<collection>/` stays a plain paged listing, with no search parameter.
+- `GET /<collection>` stays a plain paged listing, with no search parameter.
 - The collection answers `Accept-Query: application/json`, and `Allow` lists `QUERY`.
 - `QUERY` is safe and idempotent: no CSRF check, the same authentication and tenant scoping as `GET`.
 - An unknown field, a bad value or an undeclared sort field answers `400` with a problem whose `errors` point into the body.
@@ -85,7 +86,7 @@ One generic `Resource` class serves every resource. The reference implementation
   - `create_object(ledger, body, idempotency_key)` returns `Created(obj, status_code, replay)`;
   - `update_object(ledger, lookup, body, if_match)` and `delete_object(ledger, lookup, if_match)` receive the parsed `EntityTags`; `search_objects(ledger, body)`;
   - `represent(obj)` and `represent_detail(obj)`.
-- **Actions.** `@action(detail=True|False, response=..., method="POST", body=None, query=None, errors=(), operation_id=None, name=None, status=200, conditional=False)` declares a custom action. With `conditional=True` the action requires `If-Match` and receives the `EntityTags` as its last argument. An action without a body, such as `restore`, declares none. The default operation id is the verb in camelCase plus the resource name on one item, or its plural on the collection. Collection actions register before the item routes, so `/<collection>/<verb>/` is never read as an id.
+- **Actions.** `@action(detail=True|False, response=..., method="POST", body=None, query=None, errors=(), operation_id=None, name=None, status=200, conditional=False)` declares a custom action. With `conditional=True` the action requires `If-Match` and receives the `EntityTags` as its last argument. An action without a body, such as `restore`, declares none. The default operation id is the verb in camelCase plus the resource name on one item, or its plural on the collection. The colon keeps `/<collection>:<verb>` apart from `/<collection>/{id}`, so a verb is never read as an id.
 - **Singletons.** A resource with no id, or with a computed id such as a period, stays a plain route outside the class.
 
 ## 9. Contract
@@ -103,4 +104,4 @@ One generic `Resource` class serves every resource. The reference implementation
 
 ## Review list
 
-For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
+For each endpoint, check: the path without a trailing slash and the verb after a colon (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
