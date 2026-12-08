@@ -88,6 +88,39 @@ gh api graphql -f pr="$PR_ID" -f title="$TITLE" -F body=@"$FILE" -f query='
   }'
 ```
 
+## Find the default branch
+
+```sh
+gh repo view --json defaultBranchRef --jq .defaultBranchRef.name
+```
+
+## List the pull requests merged into a branch
+
+Breadth first, so that a stack merged step into step is found whole. `$branch` is the project branch.
+
+```sh
+queue="$branch"; seen=" $branch "
+while [ -n "$queue" ]; do
+  set -- $queue; base=$1; shift; queue="$*"
+  gh pr list --state merged --base "$base" --limit 200 \
+    --json number,title,headRefName,baseRefName,body > "pr-$(printf %s "$base" | tr / _).json"
+  for head in $(jq -r '.[].headRefName' "pr-$(printf %s "$base" | tr / _).json"); do
+    case "$seen" in *" $head "*) ;; *) seen="$seen$head "; queue="$queue $head";; esac
+  done
+done
+jq -s 'add' pr-*.json
+```
+
+## Read the closing references of a body
+
+Drop fenced code blocks first, then match the closing keywords. The result is `owner/repo#n` or `#n` for the repository of the pull request.
+
+```sh
+jq -r '.body' <<< "$pr" | awk '/^```/{f=!f; next} !f' \
+  | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?):?[[:space:]]+([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#[0-9]+' \
+  | grep -oE '([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#[0-9]+' | sort -u
+```
+
 ## Bring develop into main
 
 The branches are those of the Release flow: `develop` and `main` by default.
