@@ -55,7 +55,7 @@ HTTP conditional requests (RFC 9110). The reference implementation is arcorbis/b
   - a missing `If-Match` answers `428` `precondition_required`, checked before the `404`;
   - `If-Match` uses strong comparison and accepts a list of tags; a mismatch, a weak tag, `*` or unparseable text answers `412` `precondition_failed`.
 - `If-None-Match` on `GET` uses weak comparison; a match, or `*` when the item exists, answers `304`.
-- A retry that names the version just before a transition that the same request made answers the current state, not `412`.
+- A retried transition, such as retire or restore, whose `If-Match` names the version just before its own transition answers the current state with the current `ETag`, not `412`.
 - `version` never appears in a request body. It is `readOnly` in the representations.
 
 ## 6. Idempotency
