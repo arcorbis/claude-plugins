@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/arcorbis/claude-plugins/compare/v1.1.0...v1.2.0) (2026-12-08)
+
+
+### Features
+
+* **workflow:** add the merge-project-branch skill ([#42](https://github.com/arcorbis/claude-plugins/issues/42)) ([da347d8](https://github.com/arcorbis/claude-plugins/commit/da347d8f4ea1e2cc360df97e9ade4b44b12d56d0))
+
+
+### Bug Fixes
+
+* **api:** state the delete answer, its query and the soft-delete state ([#40](https://github.com/arcorbis/claude-plugins/issues/40)) ([a6dd98d](https://github.com/arcorbis/claude-plugins/commit/a6dd98de73fe5999c6555655bdf82dd448a018b5))
+
 ## [1.1.0](https://github.com/arcorbis/claude-plugins/compare/v1.0.0...v1.1.0) (2026-12-08)
 
 
