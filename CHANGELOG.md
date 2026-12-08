@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/arcorbis/claude-plugins/compare/v1.0.0...v1.1.0) (2026-12-08)
+
+
+### Features
+
+* **api:** add the api-design skill ([#36](https://github.com/arcorbis/claude-plugins/issues/36)) ([164493c](https://github.com/arcorbis/claude-plugins/commit/164493c139535501601f92bd6f7d99ec3788cb3a))
+* **workflow:** add the config repository kind ([#35](https://github.com/arcorbis/claude-plugins/issues/35)) ([f5d9473](https://github.com/arcorbis/claude-plugins/commit/f5d9473e9da280d3dcda38d9b453d6ccb734f863))
+
 ## 1.0.0 (2026-12-04)
 
 
