@@ -1,0 +1,12 @@
+{
+  "name": "arcorbis-api",
+  "version": "1.0.0",
+  "description": "The HTTP API rules of the arcorbis repositories: resources and verbs, custom actions, long operations, search, concurrency, idempotency, errors, the resource template, the contract and data access.",
+  "author": {
+    "name": "arcorbis",
+    "url": "https://github.com/arcorbis"
+  },
+  "homepage": "https://github.com/arcorbis/claude-plugins",
+  "repository": "https://github.com/arcorbis/claude-plugins",
+  "license": "LicenseRef-All-Rights-Reserved"
+}
