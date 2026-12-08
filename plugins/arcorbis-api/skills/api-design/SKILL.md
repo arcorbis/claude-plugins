@@ -71,10 +71,18 @@ These rules bind every HTTP API of the organization. A design or a review checks
 
 ## 8. The resource template
 
-- One generic `Resource` class serves every resource.
-- It registers the standard routes of section 1, each one optional.
-- It calls overridable hooks: `list_objects`, `get_object`, `create_object`, `update_object`, `delete_object`, `represent`. A hook calls the core service and holds no HTTP code.
-- An `@action(detail=True)` or `@action(detail=False)` decorator declares a custom action on an item or on the collection.
+One generic `Resource` class serves every resource. The reference implementation is arcorbis/budget#2012 (Django Ninja).
+
+- **Routes.** An enum `Route`: `LIST`, `READ`, `CREATE`, `UPDATE`, `DELETE`, `SEARCH` (the `QUERY` method). A resource sets `serves = frozenset({...})`; every route not listed is off.
+- **Declarations.** A resource declares its collection, tag, name, plural, model, `lookup_field` (default `public_id`), ordering, the code of its 404, the schemas of read, detail, list, create, update, delete and search, its filters and query schemas, and one tuple of error codes per route.
+- **Hooks.** They take the tenant (the ledger), never the request, call the core service and hold no HTTP code:
+  - `queryset(ledger)`, `filter_queryset(qs, filters)`, `list_objects(ledger, query)`;
+  - `get_object(ledger, lookup, query)` returns the object or `None`; the class turns `None` into the declared 404;
+  - `create_object(ledger, body, idempotency_key)` returns `Created(obj, status_code, replay)`;
+  - `update_object(ledger, lookup, body)`, `delete_object(ledger, lookup)`, `search_objects(ledger, body)`;
+  - `represent(obj)` and `represent_detail(obj)`.
+- **Actions.** `@action(detail=True|False, response=..., method="POST", body=None, query=None, errors=(), operation_id=None, name=None, status=200)` declares a custom action. The default operation id is the verb in camelCase plus the resource name on one item, or its plural on the collection. Collection actions register before the item routes, so `/<collection>/<verb>/` is never read as an id.
+- **Singletons.** A resource with no id, or with a computed id such as a period, stays a plain route outside the class.
 
 ## 9. Contract
 
@@ -90,4 +98,4 @@ These rules bind every HTTP API of the organization. A design or a review checks
 
 ## Review list
 
-For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `ETag`, `If-Match` and `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
+For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `ETag`, `If-Match` and `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
