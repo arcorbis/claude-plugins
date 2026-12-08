@@ -3,7 +3,7 @@
 The skills of this plugin hold a workflow and no fact of a repository. Their values come in two layers.
 
 1. The organization defaults, in [`workflow-defaults.md`](workflow-defaults.md).
-2. The overrides of the repository, in its `docs/workflow.md`.
+2. The overrides of the repository, in its `docs/workflow.md`. Its Kind, `code` by default, selects the defaults of a repository of kind `config`.
 
 A skill reads the defaults first, then the overrides. A value in `docs/workflow.md` replaces the default of the same key. `docs/workflow.md` is optional: a repository with no file uses the defaults, and a repository lists only what differs.
 
@@ -23,6 +23,7 @@ The project URL is the one value with no default. A skill resolves it in this or
 
 | Section | Key | Meaning | Read by |
 |---|---|---|---|
+| Repository | Kind | `code` or `config`. A repository of kind `config` has no tests: the defaults list the values it replaces. | every skill |
 | Project | Project URL | The GitHub Project that holds the issues. The URL gives the owner, the owner type (`orgs` or `users`) and the number. | `read-issue`, `persist-decision` |
 | Status | Field | Name of the single-select field that holds the state of an issue. | `read-issue`, `persist-decision` |
 | Status | Role, Option | The option name of each role: `backlog`, `ready`, `in progress`, `in review`, `blocked`, `needs decision`, `done`. A role with no option has the value `none`. | `read-issue`, `persist-decision` |
