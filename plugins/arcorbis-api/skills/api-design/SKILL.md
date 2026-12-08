@@ -9,7 +9,7 @@ These rules bind every HTTP API of the organization. A design or a review checks
 ## 1. Resources and verbs
 
 - Collections are plural nouns under `/api/v1/`, and every path ends with a slash.
-- `GET /<collection>/` lists, paged. `QUERY /<collection>/` searches (section 4). `POST /<collection>/` creates and answers `201` with `Location` and `ETag`.
+- `GET /<collection>/` lists, paged. `QUERY /<collection>/` searches (section 4). `POST /<collection>/` creates and answers `201` with `Location` and `ETag`. `Location` is built by reverse resolution from a URL name per collection, never hard-coded. An idempotent replay answers the `ETag` of the stored snapshot.
 - `GET /<collection>/{id}/` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history.
 - A hard delete exists only in the admin, never in the API.
 - There is no `PUT`.
@@ -48,11 +48,15 @@ These rules bind every HTTP API of the organization. A design or a review checks
 
 ## 5. Concurrency
 
-- HTTP conditional requests (RFC 9110). `GET` and every write answer `ETag: "<version>"`.
-- `PATCH`, `DELETE` and custom actions require `If-Match`. A missing one answers `428`; a mismatch answers `412`.
-- `If-None-Match` on `GET` answers `304` when the version is unchanged.
+HTTP conditional requests (RFC 9110). The reference implementation is arcorbis/budget#2014.
+
+- A resource declares `version_field`. When it is set, every answer that carries one item sends a strong `ETag: "<version>"`: `GET`, the `201` of a create, `PATCH`, and conditional actions.
+- `PATCH`, `DELETE` and conditional actions require `If-Match`:
+  - a missing `If-Match` answers `428` `precondition_required`, checked before the `404`;
+  - `If-Match` uses strong comparison and accepts a list of tags; a mismatch, a weak tag, `*` or unparseable text answers `412` `precondition_failed`.
+- `If-None-Match` on `GET` uses weak comparison; a match, or `*` when the item exists, answers `304`.
 - A retry that names the version just before a transition that the same request made answers the current state, not `412`.
-- The representation carries a read-only `version`.
+- `version` never appears in a request body. It is `readOnly` in the representations.
 
 ## 6. Idempotency
 
@@ -79,15 +83,16 @@ One generic `Resource` class serves every resource. The reference implementation
   - `queryset(ledger)`, `filter_queryset(qs, filters)`, `list_objects(ledger, query)`;
   - `get_object(ledger, lookup, query)` returns the object or `None`; the class turns `None` into the declared 404;
   - `create_object(ledger, body, idempotency_key)` returns `Created(obj, status_code, replay)`;
-  - `update_object(ledger, lookup, body)`, `delete_object(ledger, lookup)`, `search_objects(ledger, body)`;
+  - `update_object(ledger, lookup, body, if_match)` and `delete_object(ledger, lookup, if_match)` receive the parsed `EntityTags`; `search_objects(ledger, body)`;
   - `represent(obj)` and `represent_detail(obj)`.
-- **Actions.** `@action(detail=True|False, response=..., method="POST", body=None, query=None, errors=(), operation_id=None, name=None, status=200)` declares a custom action. The default operation id is the verb in camelCase plus the resource name on one item, or its plural on the collection. Collection actions register before the item routes, so `/<collection>/<verb>/` is never read as an id.
+- **Actions.** `@action(detail=True|False, response=..., method="POST", body=None, query=None, errors=(), operation_id=None, name=None, status=200, conditional=False)` declares a custom action. With `conditional=True` the action requires `If-Match` and receives the `EntityTags` as its last argument. An action without a body, such as `restore`, declares none. The default operation id is the verb in camelCase plus the resource name on one item, or its plural on the collection. Collection actions register before the item routes, so `/<collection>/<verb>/` is never read as an id.
 - **Singletons.** A resource with no id, or with a computed id such as a period, stays a plain route outside the class.
 
 ## 9. Contract
 
 - The OpenAPI contract is generated from the routes, versioned in the repository, and checked for drift before every release.
 - Tests validate every response against the contract, errors included.
+- Response headers (`ETag`, `Location`, the `304` answer) are declared in the contract by one helper, for example `declare_headers` and `declare_not_modified`. The contract test asserts that every declared header is sent.
 - Money is a decimal string plus an ISO 4217 currency code (`MoneyText`). Never cents, never a float.
 
 ## 10. Data access
@@ -98,4 +103,4 @@ One generic `Resource` class serves every resource. The reference implementation
 
 ## Review list
 
-For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `ETag`, `If-Match` and `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
+For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
