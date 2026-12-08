@@ -9,7 +9,7 @@ These rules bind every HTTP API of the organization. A design or a review checks
 ## 1. Resources and verbs
 
 - Collections are plural nouns under `/api/v1/`, and every path ends with a slash.
-- `GET /<collection>/` lists. `POST /<collection>/` creates and answers `201` with `Location` and `ETag`.
+- `GET /<collection>/` lists, paged. `QUERY /<collection>/` searches (section 4). `POST /<collection>/` creates and answers `201` with `Location` and `ETag`.
 - `GET /<collection>/{id}/` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history.
 - A hard delete exists only in the admin, never in the API.
 - There is no `PUT`.
@@ -33,12 +33,18 @@ These rules bind every HTTP API of the organization. A design or a review checks
 
 ## 4. Search
 
-- Search uses query parameters on `GET` of the collection, never the `QUERY` method.
-- `q` is the text search.
-- Field filters are declared per collection, for example `date_after`, `amount_min` or `include_retired`.
-- `sort` is a comma-separated list of declared fields, with `-` for descending.
-- `limit` and an opaque `cursor` paginate.
-- An unknown parameter, a bad value or an undeclared sort field answers `400`.
+- Search uses the HTTP `QUERY` method on the collection: `QUERY /<collection>/`, with a JSON body:
+  - `q`: the text search;
+  - `filters`: an object of declared field filters, for example `date_after`, `amount_min` or `include_retired`;
+  - `sort`: a list of declared fields, with `-` for descending;
+  - `limit` and `cursor`.
+- The answer has the same page shape as `GET` of the collection. The cursor carries the query.
+- `GET /<collection>/` stays a plain paged listing, with no search parameter.
+- The collection answers `Accept-Query: application/json`, and `Allow` lists `QUERY`.
+- `QUERY` is safe and idempotent: no CSRF check, the same authentication and tenant scoping as `GET`.
+- An unknown field, a bad value or an undeclared sort field answers `400` with a problem whose `errors` point into the body.
+- The contract uses the OpenAPI 3.2 `query` operation, or an `x-` extension while the tooling lacks 3.2.
+- Every proxy on the path must pass the `QUERY` method; a deployment checks it.
 
 ## 5. Concurrency
 
@@ -84,4 +90,4 @@ These rules bind every HTTP API of the organization. A design or a review checks
 
 ## Review list
 
-For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the declared parameters and their `400` (4), `ETag`, `If-Match` and `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
+For each endpoint, check: the path and verb (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `ETag`, `If-Match` and `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), hooks without HTTP code (8), the contract and its drift check (9), and scoping, query counts and `slots=True` (10).
