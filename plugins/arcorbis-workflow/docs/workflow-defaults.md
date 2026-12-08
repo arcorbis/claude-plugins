@@ -2,6 +2,25 @@
 
 The values every repository of the organization uses unless its `docs/workflow.md` states another ([contract](workflow-data.md)). A skill reads this file first, then the overrides of the repository. The project URL is the one value with no default.
 
+## Repository
+
+| Key | Default |
+|---|---|
+| Kind | `code`: the defaults below apply as written |
+
+A repository of kind `config` holds configuration, workflows or actions, not application code: GitHub Actions, Terraform, Renovate presets, plugin manifests. It has no tests. Its `docs/workflow.md` states `Kind` `config` and its `Gate command`; the values below then replace the defaults they name, unless `docs/workflow.md` states another.
+
+| Section | Key | Value for kind `config` |
+|---|---|---|
+| Issue sections | Tests section | none: a step has no tests |
+| Planning | Grooming | every milestone and every step is designed before the first stack starts: goal, scope table, check, done when, depends on; no tests and no mutations |
+| Agents | Mutation testing | none |
+| Agents | Brief items | location (worktree and branch), issue (read first, read-only calls), hard rules, scope, check, report |
+| Agents | Report items | files, check result, deviations (`none` otherwise) |
+| Agents | Implementer model | `haiku` for a change of a few lines, `sonnet` otherwise |
+| Step delivery | Pull request body | the sections `What was wrong`, `What changed`, `Check`, `Open points` |
+| Milestone closing | Closes when | every step is closed and its pull request merged, and the check of the milestone passed |
+
 ## Project
 
 | Key | Default |

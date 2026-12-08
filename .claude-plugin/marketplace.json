@@ -13,6 +13,12 @@
       "source": "./plugins/arcorbis-workflow"
     },
     {
+      "name": "arcorbis-api",
+      "description": "The HTTP API rules of the arcorbis repositories: resources and verbs, custom actions, long operations, search, concurrency, idempotency, errors, the resource template, the contract and data access.",
+      "author": { "name": "arcorbis", "url": "https://github.com/arcorbis" },
+      "source": "./plugins/arcorbis-api"
+    },
+    {
       "name": "gh-stack",
       "description": "Skill for the gh-stack GitHub CLI extension: stacked pull requests, from creation to merge.",
       "license": "MIT",

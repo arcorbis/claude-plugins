@@ -1,0 +1,21 @@
+# Workflow
+
+Overrides of this repository. Every other value is the default of the `arcorbis-workflow` plugin (`docs/workflow-defaults.md` of `arcorbis/claude-plugins`), with the values of the kind `config`.
+
+## Project
+
+| Key | Value |
+|---|---|
+| Project URL | https://github.com/orgs/arcorbis/projects/2 |
+
+## Repository
+
+| Key | Value |
+|---|---|
+| Kind | `config` |
+
+## Agents
+
+| Key | Value |
+|---|---|
+| Gate command | the `ci` check: actionlint, zizmor and `claude plugin validate --strict` on the marketplace and every plugin |
