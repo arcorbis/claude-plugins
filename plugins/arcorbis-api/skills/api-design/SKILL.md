@@ -12,7 +12,7 @@ AIP-121 (resource-oriented design), AIP-122 (resource names), AIP-131 to AIP-135
 
 - Collections are plural nouns under `/api/v1`. No path ends with a slash: `/api/v1/accounts`, never `/api/v1/accounts/`.
 - `GET /<collection>` lists, paged. `QUERY /<collection>` searches (section 4). `POST /<collection>` creates and answers `201` with `Location` and `ETag`. `Location` is built by reverse resolution from a URL name per collection, never hard-coded. An idempotent replay answers the `ETag` of the stored snapshot.
-- `GET /<collection>/{id}` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history.
+- `GET /<collection>/{id}` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history. It takes `If-Match`, may take declared query parameters such as `reason`, and answers `200` with the retired item and its `ETag`.
 - A hard delete exists only in the admin, never in the API.
 - There is no `PUT`. `PATCH` follows section 13.
 - Public ids are opaque. A database primary key never appears in a path or a body.
@@ -49,7 +49,7 @@ Departs on purpose from AIP-160 (filter strings) and AIP-132 (`order_by`): filte
 - The collection answers `Accept-Query: application/json`, and `Allow` lists `QUERY`.
 - `QUERY` is safe and idempotent: no CSRF check, the same authentication and tenant scoping as `GET`.
 - An unknown field, a bad value or an undeclared sort field answers `400` with a problem whose `errors` point into the body.
-- The contract uses the OpenAPI 3.2 `query` operation, or an `x-` extension while the tooling lacks 3.2.
+- The contract uses the OpenAPI 3.2 `query` operation, or the `x-query` extension while the tooling validates OpenAPI 3.1 only.
 - Every proxy on the path must pass the `QUERY` method; a deployment checks it.
 
 ## 5. Concurrency
@@ -93,7 +93,7 @@ One generic `Resource` class serves every resource. The reference implementation
   - `queryset(ledger)`, `filter_queryset(qs, filters)`, `list_objects(ledger, query)`;
   - `get_object(ledger, lookup, query)` returns the object or `None`; the class turns `None` into the declared 404;
   - `create_object(ledger, body, idempotency_key)` returns `Created(obj, status_code, replay)`;
-  - `update_object(ledger, lookup, body, if_match)` and `delete_object(ledger, lookup, if_match)` receive the parsed `EntityTags`; `search_objects(ledger, body)`;
+  - `update_object(ledger, lookup, body, if_match)` receives the parsed `EntityTags`; `delete_object(ledger, lookup, if_match, query)` receives them and the query parsed from an optional `delete_query` schema; `search_objects(ledger, body)`;
   - `represent(obj)` and `represent_detail(obj)`.
 - **Actions.** `@action(detail=True|False, response=..., method="POST", body=None, query=None, errors=(), operation_id=None, name=None, status=200, conditional=False)` declares a custom action. With `conditional=True` the action requires `If-Match` and receives the `EntityTags` as its last argument. An action without a body, such as `restore`, declares none. The default operation id is the verb in camelCase plus the resource name on one item, or its plural on the collection. The colon keeps `/<collection>:<verb>` apart from `/<collection>/{id}`, so a verb is never read as an id.
 - **Singletons.** A resource with no id, or with a computed id such as a period, stays a plain route outside the class.
@@ -125,7 +125,7 @@ AIP-140 (field names), AIP-142 (time and duration), AIP-143 (standardized codes)
 AIP-148.
 
 - Every resource carries `create_time` and `update_time`, both output only.
-- A soft-deleted resource carries `delete_time`, output only, set by `DELETE` and cleared by `:restore`.
+- A soft-deleted resource carries `delete_time`, output only, set by `DELETE` and cleared by `:restore`. `delete_time` alone carries the state: no boolean such as `retired` or `deleted` stands beside it.
 - `display_name` is the human-readable name when a resource has one.
 - `version` (section 5) stands in for the `etag` field of AIP-148.
 
