@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/arcorbis/claude-plugins/compare/v1.2.0...v1.3.0) (2026-12-09)
+
+
+### Features
+
+* **api:** delete disposable resources for good ([#47](https://github.com/arcorbis/claude-plugins/issues/47)) ([79f17e2](https://github.com/arcorbis/claude-plugins/commit/79f17e228c46fec5c72882b0a246d24c3d91d4a4))
+
 ## [1.2.0](https://github.com/arcorbis/claude-plugins/compare/v1.1.0...v1.2.0) (2026-12-08)
 
 
