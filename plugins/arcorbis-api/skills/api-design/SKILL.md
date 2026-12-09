@@ -12,8 +12,10 @@ AIP-121 (resource-oriented design), AIP-122 (resource names), AIP-131 to AIP-135
 
 - Collections are plural nouns under `/api/v1`. No path ends with a slash: `/api/v1/accounts`, never `/api/v1/accounts/`.
 - `GET /<collection>` lists, paged. `QUERY /<collection>` searches (section 4). `POST /<collection>` creates and answers `201` with `Location` and `ETag`. `Location` is built by reverse resolution from a URL name per collection, never hard-coded. An idempotent replay answers the `ETag` of the stored snapshot.
-- `GET /<collection>/{id}` reads one item. `PATCH` updates it partially. `DELETE` is a soft delete: the retired row stays in the history. It takes `If-Match`, may take declared query parameters such as `reason`, and answers `200` with the retired item and its `ETag`.
-- A hard delete exists only in the admin, never in the API.
+- `GET /<collection>/{id}` reads one item. `PATCH` updates it partially.
+- `DELETE` is a soft delete when the resource keeps a history: the row stays, with `delete_time` set, and `:restore` brings it back. It takes `If-Match`, may take declared query parameters such as `reason`, and answers `200` with the retired item and its `ETag`.
+- A disposable resource with no history, such as an import draft, is deleted for good by `DELETE`. It still takes `If-Match` and answers `204`.
+- A hard delete of a resource that keeps a history exists only in the admin, never in the API.
 - There is no `PUT`. `PATCH` follows section 13.
 - Public ids are opaque. A database primary key never appears in a path or a body.
 
@@ -176,4 +178,4 @@ AIP-180 (backwards compatibility), AIP-185 (API versioning).
 
 ## Review list
 
-For each endpoint, check: the path without a trailing slash and the verb after a colon (1, 2), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), scoping, query counts and `slots=True` (10), field names, times and codes (11), standard fields (12), merge patch (13), field behavior in the contract (14), `validate_only` (15), batches (16), revisions (17), and the compatibility of the change (18).
+For each endpoint, check: the path without a trailing slash and the verb after a colon (1, 2), a soft `DELETE` with `:restore` on a resource with a history and a `204` hard `DELETE` only on a disposable one (1), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), scoping, query counts and `slots=True` (10), field names, times and codes (11), standard fields (12), merge patch (13), field behavior in the contract (14), `validate_only` (15), batches (16), revisions (17), and the compatibility of the change (18).
