@@ -19,6 +19,12 @@
       "source": "./plugins/arcorbis-api"
     },
     {
+      "name": "arcorbis-observability",
+      "description": "The logging rules of the arcorbis services: JSON lines in the OpenTelemetry log data model and semantic conventions, levels, events, errors, what never to log, and the setup in Go and Django.",
+      "author": { "name": "arcorbis", "url": "https://github.com/arcorbis" },
+      "source": "./plugins/arcorbis-observability"
+    },
+    {
       "name": "gh-stack",
       "description": "Skill for the gh-stack GitHub CLI extension: stacked pull requests, from creation to merge.",
       "license": "MIT",
