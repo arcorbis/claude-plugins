@@ -29,7 +29,9 @@ The project URL is the one value with no default. A skill resolves it in this or
 | Status | Role, Option | The option name of each role: `backlog`, `ready`, `in progress`, `in review`, `blocked`, `needs decision`, `done`. A role with no option has the value `none`. | `read-issue`, `persist-decision` |
 | Size | Field | Name of the field that holds the scope estimate. `none` when the project has no such field. | `read-issue` |
 | Size | Options | The options in order, smallest first. | `read-issue` |
-| Issue kinds | one table | Kind, Label, Parent kind and Size of each kind. The first row is the top of the hierarchy. | `read-issue`, `persist-decision` |
+| Issue kinds | one table | Kind, Label, Parent kind and Size of each kind. The first row is the top of the hierarchy. | `read-issue`, `persist-decision`, `create-issue` |
+| Issue types | Types, Source, one table | The issue types of the organization, where the type of an issue comes from, and the type of each kind of issue. | `create-issue`, `read-issue`, `take-step` |
+| Dependencies | Declaration, Blocked, Check | How the dependencies section becomes "blocked by" dependencies, what an issue with the role `blocked` declares, and how the two lists are compared. | `create-issue`, `plan-epic`, `read-issue`, `take-step` |
 | Issue sections | Dependencies section | Heading that lists the issues a step depends on, each as `owner/repo#n`, or `#n` for the repository of the step. | `read-issue` |
 | Issue sections | Tests section | Heading that lists the expected test cases of a step. | `read-issue` |
 | Issue sections | Acceptance section | Heading that holds the acceptance test of a parent issue. | `read-issue` |

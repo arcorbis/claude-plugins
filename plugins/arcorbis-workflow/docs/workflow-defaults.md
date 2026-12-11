@@ -40,7 +40,7 @@ A repository of kind `config` holds configuration, workflows or actions, not app
 | `ready` | `Todo` | can start now: dependencies merged, or in review and stacked on | the agent, when the dependency's pull request opens |
 | `in progress` | `In progress` | taken; the assignee is set | the agent that takes it |
 | `in review` | `In review` | its pull request is open | the agent, when the pull request opens |
-| `blocked` | `Blocked` | the latest comment says on what | the agent |
+| `blocked` | `Blocked` | each blocking issue is declared as "blocked by" ([Dependencies](#dependencies)); a cause outside the issues is named in the latest comment | the agent |
 | `needs decision` | `Needs decision` | a design or a question waits for the owner's answer in the issue | the agent |
 | `done` | `Done` | closed | the project workflows, or the agent |
 
@@ -57,16 +57,39 @@ The first row is the top of the hierarchy. The hierarchy can cross repositories.
 
 | Kind | Label | Parent kind | Size |
 |---|---|---|---|
-| epic | `epic` | none | no |
-| milestone | none | epic | no |
+| epic | `epic` | none | yes |
+| milestone | none | epic | yes |
 | step | none | milestone | yes |
 | bug | `bug` | milestone, when the bug belongs to one | yes |
 
 A kind with Size `no` carries no Size: a status change on it sets the Status only. A kind with the label `none` is an issue with no kind label.
 
+## Issue types
+
+| Key | Default |
+|---|---|
+| Types | `Task`, `Bug`, `Feature`; `none` when the organization has no issue types |
+| Source | the `type` key of the form of the kind; the title of a step replaces it as the table below states |
+
+| Issue | Type |
+|---|---|
+| bug, or a step with a `fix` title | `Bug` |
+| epic, or a step with a `feat` title | `Feature` |
+| every other issue, a milestone issue included | `Task` |
+
+The type is set when the issue is created, and checked when it is taken ([command](../references/issues.md#set-the-type-of-an-issue)). A pull request has no type: it carries its type label.
+
+## Dependencies
+
+| Key | Default |
+|---|---|
+| Declaration | every issue of the dependencies section, open or closed, is declared as "blocked by" once both issues exist ([command](../references/issues.md#block-an-issue)) |
+| Blocked | an issue with the role `blocked` declares each blocking issue as "blocked by"; a cause outside the issues is named in its latest comment |
+| Check | the dependencies section and the declared list name the same issues; a difference is an open point |
+
 ## Issue forms
 
-The forms are the source of every issue format. A repository holds them under `.github/ISSUE_TEMPLATE/`. The API does not render a form: the skill reads the form file and writes the body from it.
+The forms are the source of every issue format. A repository holds them under `.github/ISSUE_TEMPLATE/`. The API does not render a form: the skill reads the form file, writes the body from it and sets the type it names ([Issue types](#issue-types)).
 
 | Kind | Form | Title |
 |---|---|---|
@@ -110,11 +133,13 @@ The forms are the source of every issue format. A repository holds them under `.
 
 | Issue | Status role on creation | Size |
 |---|---|---|
-| epic | `backlog`, `in progress` once its first step is taken | none; the field `WSJF` instead |
-| milestone | `backlog`, `in progress` with its first step | none |
+| epic | `backlog`, `in progress` once its first step is taken | `XS` to `XL`, the scope of the whole epic; the field `WSJF` too |
+| milestone | `backlog`, `in progress` with its first step | `XS` to `XL`, the scope of its steps |
 | step or bug with no open dependency | `ready` | `XS` to `L` |
 | step or bug with a dependency | `backlog` | `XS` to `L` |
 | step that needs an owner decision | `needs decision` | `XS` to `L` |
+
+An epic or a milestone issue of size `XL` is not split: only a step is.
 
 ## Issue sections
 
