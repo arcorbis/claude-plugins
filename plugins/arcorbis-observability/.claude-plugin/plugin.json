@@ -1,6 +1,6 @@
 {
   "name": "arcorbis-observability",
-  "version": "1.3.0",
+  "version": "1.0.0",
   "description": "The logging rules of the arcorbis services: JSON lines in the OpenTelemetry log data model and semantic conventions, levels, events, errors, what never to log, and the setup in Go and Django.",
   "author": {
     "name": "arcorbis",

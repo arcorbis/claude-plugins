@@ -25,6 +25,16 @@
           "jsonpath": "$.version"
         }
       ]
+    },
+    "plugins/arcorbis-observability": {
+      "component": "arcorbis-observability",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }
