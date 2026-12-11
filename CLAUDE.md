@@ -21,6 +21,7 @@ Short, plain declarative sentences. No narration, no metaphor, no first or secon
 
 - A workflow of this repository never runs on a self-hosted runner.
 - A repository pins the marketplace by its release tag, `vX.Y.Z`. A release tag is never moved or deleted, and there is no floating major tag.
+- A first-party plugin is a release-please package of its own. Its version changes only when a file under its directory changes.
 - A third-party plugin is listed with a `ref` that is its release tag and the `sha` of that tag. A plugin is bumped by pull request.
 - A skill states a workflow. The data of one repository (project, fields, labels, issue forms) stays in that repository, under `docs/`.
 - Every action is pinned by tag; zizmor enforces it (`ref-pin`).
