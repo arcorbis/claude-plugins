@@ -27,4 +27,12 @@ A repository that serves an HTTP API also enables `"arcorbis-api@arcorbis": true
 | `arcorbis-api` | [`plugins/arcorbis-api`](plugins/arcorbis-api), this repository, all rights reserved |
 | `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
 
-`arcorbis-workflow` and `arcorbis-api` follow the release tag of the marketplace. `.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.
+## Versions
+
+release-please versions each first-party plugin on its own. A plugin is released only when a commit changes a file under its directory. Its release tag is `<plugin>-vX.Y.Z`, its version is written into its `.claude-plugin/plugin.json`, and its changes into its own `CHANGELOG.md`. Claude Code updates an installed plugin only when that version changes.
+
+Every release also releases the marketplace under `vX.Y.Z`, the tag that repositories pin. The root `CHANGELOG.md` lists the changes of the whole repository.
+
+A new first-party plugin adds its directory as a package of `.github/release-please-config.json`, with its `component` and the `extra-files` entry of its `plugin.json`. Its first release is `1.0.0`.
+
+`.claude-plugin/marketplace.json` pins each third-party plugin by tag and commit. Renovate updates these pins.
