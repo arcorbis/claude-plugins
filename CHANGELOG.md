@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0](https://github.com/arcorbis/claude-plugins/compare/v1.4.0...v1.5.0) (2026-12-19)
+
+
+### Features
+
+* **ci:** open the develop release pull request ([#69](https://github.com/arcorbis/claude-plugins/issues/69)) ([c5fd5df](https://github.com/arcorbis/claude-plugins/commit/c5fd5df6d1fd9bfe5e5fe3e09afaa25ca50d4230))
+* **workflow:** set type, size and dependencies in the shared skills ([#56](https://github.com/arcorbis/claude-plugins/issues/56)) ([2e46914](https://github.com/arcorbis/claude-plugins/commit/2e46914189caebccc7de58b74f20f08a0bc07317)), closes [#22](https://github.com/arcorbis/claude-plugins/issues/22)
+
 ## [1.4.0](https://github.com/arcorbis/claude-plugins/compare/v1.3.0...v1.4.0) (2026-12-11)
 
 
