@@ -19,6 +19,62 @@ A repository enables the marketplace in its `.claude/settings.json`, pinned by r
 Claude Code offers to install the enabled plugins when a person trusts the folder.
 A repository that serves an HTTP API also enables `"arcorbis-api@arcorbis": true`. A repository that runs a service or a daemon also enables `"arcorbis-observability@arcorbis": true`.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph repository["claude-plugins"]
+    marketplace[".claude-plugin/<br/>marketplace.json"]
+    workflow["arcorbis-workflow<br/>read-issue, persist-decision,<br/>create-issue, plan-epic, take-step,<br/>merge-project-branch, close-milestone"]
+    api["arcorbis-api<br/>api-design"]
+    observability["arcorbis-observability<br/>logging"]
+    defaults["workflow-defaults.md"]
+    references["references/<br/>gh calls"]
+  end
+
+  ghStack["gh-stack<br/>github/gh-stack"]
+  consumer["Repository of the organization<br/>.claude/settings.json"]
+  overrides["docs/workflow.md<br/>of that repository"]
+  github[("GitHub<br/>issues, project, pull requests")]
+
+  consumer -- "pins vX.Y.Z" --> marketplace
+  marketplace --> workflow
+  marketplace --> api
+  marketplace --> observability
+  marketplace -- "tag and commit" --> ghStack
+  workflow -- "reads first" --> defaults
+  workflow -- "then reads" --> overrides
+  workflow -- "runs" --> references
+  references --> github
+
+  classDef sharedNode fill:#ECE8FD,stroke:#4B2BD6,color:#14233D
+  classDef appNode fill:#F8EDD3,stroke:#B98A3C,color:#14233D
+  classDef platformNode fill:#E3E8F1,stroke:#14233D,color:#14233D
+  class marketplace,workflow,api,observability,defaults,references sharedNode
+  class consumer,overrides appNode
+  class ghStack,github platformNode
+  style repository fill:#4B2BD61A,stroke:#4B2BD6
+```
+
+- A skill holds a workflow. The facts of a repository (project, fields, labels, issue forms) stay in that repository's `docs/workflow.md`.
+- The skills of `arcorbis-workflow` call GitHub through the `gh` commands of `references/`, REST first.
+
+### Release
+
+```mermaid
+flowchart LR
+  develop(["develop"]) -- "merge commit" --> main(["main"])
+  main --> releasePlease["release-please"]
+  releasePlease -- "a plugin directory changed" --> pluginTag["#lt;plugin#gt;-vX.Y.Z<br/>plugin.json and its CHANGELOG.md"]
+  releasePlease -- "every release" --> marketplaceTag["vX.Y.Z<br/>root CHANGELOG.md"]
+  marketplaceTag -- "Renovate" --> consumers["Repositories of the organization"]
+
+  classDef sharedNode fill:#ECE8FD,stroke:#4B2BD6,color:#14233D
+  classDef platformNode fill:#E3E8F1,stroke:#14233D,color:#14233D
+  class develop,main,pluginTag,marketplaceTag sharedNode
+  class releasePlease,consumers platformNode
+```
+
 ## Plugins
 
 | Plugin | Source |
