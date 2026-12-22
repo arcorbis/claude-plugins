@@ -37,6 +37,20 @@
         "sha": "2a49e6751238633db504655d8a8eba3e433e827d"
       },
       "strict": false
+    },
+    {
+      "name": "gh-pr-artifact",
+      "description": "Skill for the gh-pr-artifact GitHub CLI extension: Markdown and HTML reports published as pull request artifacts, versioned by commit.",
+      "license": "MIT",
+      "author": { "name": "GitHub", "url": "https://github.com/github" },
+      "homepage": "https://github.com/github/gh-pr-artifact",
+      "source": {
+        "source": "github",
+        "repo": "github/gh-pr-artifact",
+        "ref": "v0.5.1",
+        "sha": "623c37aff99ce6b672a6aae52a7d004f62298146"
+      },
+      "strict": false
     }
   ]
 }

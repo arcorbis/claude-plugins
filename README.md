@@ -11,12 +11,14 @@ A repository enables the marketplace in its `.claude/settings.json`, pinned by r
   },
   "enabledPlugins": {
     "arcorbis-workflow@arcorbis": true,
-    "gh-stack@arcorbis": true
+    "gh-stack@arcorbis": true,
+    "gh-pr-artifact@arcorbis": true
   }
 }
 ```
 
 Claude Code offers to install the enabled plugins when a person trusts the folder.
+`gh-pr-artifact` needs the extension on the machine: `gh extension install github/gh-pr-artifact --pin v0.5.1`. Pull request artifacts are in preview; GitHub grants access per user.
 A repository that serves an HTTP API also enables `"arcorbis-api@arcorbis": true`. A repository that runs a service or a daemon also enables `"arcorbis-observability@arcorbis": true`.
 
 ## Architecture
@@ -33,6 +35,7 @@ flowchart LR
   end
 
   ghStack["gh-stack<br/>github/gh-stack"]
+  ghPrArtifact["gh-pr-artifact<br/>github/gh-pr-artifact"]
   consumer["Repository of the organization<br/>.claude/settings.json"]
   overrides["docs/workflow.md<br/>of that repository"]
   github[("GitHub<br/>issues, project, pull requests")]
@@ -42,6 +45,7 @@ flowchart LR
   marketplace --> api
   marketplace --> observability
   marketplace -- "tag and commit" --> ghStack
+  marketplace -- "tag and commit" --> ghPrArtifact
   workflow -- "reads first" --> defaults
   workflow -- "then reads" --> overrides
   workflow -- "runs" --> references
@@ -52,7 +56,7 @@ flowchart LR
   classDef platformNode fill:#E3E8F1,stroke:#14233D,color:#14233D
   class marketplace,workflow,api,observability,defaults,references sharedNode
   class consumer,overrides appNode
-  class ghStack,github platformNode
+  class ghStack,ghPrArtifact,github platformNode
   style repository fill:#4B2BD61A,stroke:#4B2BD6
 ```
 
@@ -83,6 +87,7 @@ flowchart LR
 | `arcorbis-api` | [`plugins/arcorbis-api`](plugins/arcorbis-api), this repository, all rights reserved |
 | `arcorbis-observability` | [`plugins/arcorbis-observability`](plugins/arcorbis-observability), this repository, all rights reserved |
 | `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
+| `gh-pr-artifact` | [`github/gh-pr-artifact`](https://github.com/github/gh-pr-artifact), MIT |
 
 ## Versions
 
