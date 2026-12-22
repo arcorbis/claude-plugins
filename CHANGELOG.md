@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/arcorbis/claude-plugins/compare/v1.5.0...v1.6.0) (2026-12-22)
+
+
+### Features
+
+* **marketplace:** list the upstream gh-pr-artifact plugin ([#85](https://github.com/arcorbis/claude-plugins/issues/85)) ([183d5d7](https://github.com/arcorbis/claude-plugins/commit/183d5d732f16a6860dca6e0cb989f4db2fa6187e))
+
 ## [1.5.0](https://github.com/arcorbis/claude-plugins/compare/v1.4.0...v1.5.0) (2026-12-19)
 
 
