@@ -31,7 +31,7 @@ flowchart LR
     workflow["arcorbis-workflow<br/>read-issue, persist-decision,<br/>create-issue, plan-epic, take-step,<br/>merge-project-branch, close-milestone"]
     api["arcorbis-api<br/>api-design"]
     observability["arcorbis-observability<br/>logging"]
-    githubSkills["arcorbis-github<br/>github-actions-hardening"]
+    githubSkills["arcorbis-github<br/>github-actions-hardening,<br/>diagnose-ci-gate"]
     defaults["workflow-defaults.md"]
     references["references/<br/>gh calls"]
   end

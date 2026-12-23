@@ -26,7 +26,7 @@
     },
     {
       "name": "arcorbis-github",
-      "description": "The GitHub skills of the arcorbis repositories, adapted from github/awesome-copilot: hardening of a workflow.",
+      "description": "The GitHub skills of the arcorbis repositories, adapted from github/awesome-copilot: hardening of a workflow and diagnosis of a failed check.",
       "license": "MIT",
       "author": { "name": "arcorbis", "url": "https://github.com/arcorbis" },
       "source": "./plugins/arcorbis-github"
