@@ -35,6 +35,16 @@
           "jsonpath": "$.version"
         }
       ]
+    },
+    "plugins/arcorbis-github": {
+      "component": "arcorbis-github",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }

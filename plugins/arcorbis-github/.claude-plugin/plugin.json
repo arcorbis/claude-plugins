@@ -1,0 +1,12 @@
+{
+  "name": "arcorbis-github",
+  "version": "1.0.0",
+  "description": "The GitHub skills of the arcorbis repositories, adapted from github/awesome-copilot: hardening of a workflow.",
+  "author": {
+    "name": "arcorbis",
+    "url": "https://github.com/arcorbis"
+  },
+  "homepage": "https://github.com/arcorbis/claude-plugins",
+  "repository": "https://github.com/arcorbis/claude-plugins",
+  "license": "MIT"
+}
