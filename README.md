@@ -12,7 +12,8 @@ A repository enables the marketplace in its `.claude/settings.json`, pinned by r
   "enabledPlugins": {
     "arcorbis-workflow@arcorbis": true,
     "gh-stack@arcorbis": true,
-    "gh-pr-artifact@arcorbis": true
+    "gh-pr-artifact@arcorbis": true,
+    "arcorbis-github@arcorbis": true
   }
 }
 ```
@@ -30,6 +31,7 @@ flowchart LR
     workflow["arcorbis-workflow<br/>read-issue, persist-decision,<br/>create-issue, plan-epic, take-step,<br/>merge-project-branch, close-milestone"]
     api["arcorbis-api<br/>api-design"]
     observability["arcorbis-observability<br/>logging"]
+    githubSkills["arcorbis-github<br/>github-actions-hardening,<br/>diagnose-ci-gate, secret-scanning"]
     defaults["workflow-defaults.md"]
     references["references/<br/>gh calls"]
   end
@@ -44,6 +46,7 @@ flowchart LR
   marketplace --> workflow
   marketplace --> api
   marketplace --> observability
+  marketplace --> githubSkills
   marketplace -- "tag and commit" --> ghStack
   marketplace -- "tag and commit" --> ghPrArtifact
   workflow -- "reads first" --> defaults
@@ -54,13 +57,14 @@ flowchart LR
   classDef sharedNode fill:#ECE8FD,stroke:#4B2BD6,color:#14233D
   classDef appNode fill:#F8EDD3,stroke:#B98A3C,color:#14233D
   classDef platformNode fill:#E3E8F1,stroke:#14233D,color:#14233D
-  class marketplace,workflow,api,observability,defaults,references sharedNode
+  class marketplace,workflow,api,observability,githubSkills,defaults,references sharedNode
   class consumer,overrides appNode
   class ghStack,ghPrArtifact,github platformNode
   style repository fill:#4B2BD61A,stroke:#4B2BD6
 ```
 
 - A skill holds a workflow. The facts of a repository (project, fields, labels, issue forms) stay in that repository's `docs/workflow.md`.
+- `arcorbis-github` holds skills adapted from `github/awesome-copilot`, whose MIT license is in its `NOTICE`.
 - The skills of `arcorbis-workflow` call GitHub through the `gh` commands of `references/`, REST first.
 
 ### Release
