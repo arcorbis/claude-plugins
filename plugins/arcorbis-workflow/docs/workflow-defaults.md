@@ -8,7 +8,7 @@ The values every repository of the organization uses unless its `docs/workflow.m
 |---|---|
 | Kind | `code`: the defaults below apply as written |
 
-A repository of kind `config` holds configuration, workflows or actions, not application code: GitHub Actions, Terraform, Renovate presets, plugin manifests. It has no tests. Its `docs/workflow.md` states `Kind` `config` and its `Gate command`; the values below then replace the defaults they name, unless `docs/workflow.md` states another.
+A repository of kind `config` holds configuration, workflows or actions, not application code: GitHub Actions, Terraform, Renovate presets, plugin manifests. It has no tests: no test file and no test step in CI, for its scripts either. A script is tried by hand, and the trial stays outside the repository. Its `docs/workflow.md` states `Kind` `config` and its `Gate command`; the values below then replace the defaults they name, unless `docs/workflow.md` states another.
 
 | Section | Key | Value for kind `config` |
 |---|---|---|
@@ -182,7 +182,7 @@ Read by `take-step`.
 | Gate command | the `ci` check of the repository, run locally when the repository has a command for it, otherwise read from `gh run list` after the push |
 | Brief items | location (worktree and branch), issue (read first, read-only calls), hard rules, scope, test cases, mutations, check, report |
 | Report items | files, test literals, mutations with their outcome, check result, deviations (`none` otherwise) |
-| Review list | the scope matches the issue; each changed module holds one concept; no secret, host name or address in code, tests, docs or output; the docs the change touches are updated; the mutations reported are those the issue asks for; the gate re-run is green |
+| Review list | the scope matches the issue; each changed module holds one concept; no secret, host name or address in code, tests, docs or output; the docs the change touches are updated; a changed shell script follows [Shell scripts](#shell-scripts); the mutations reported are those the issue asks for; the gate re-run is green |
 | Mutation testing | every test is tried by mutation: break the code, see the test fail; a surviving mutation is a gap, or an equivalence recorded in the commit |
 | Codex path | none; when a repository sets one, a step carries the label it names and Codex works from the comment `## Codex brief` after the owner's yes |
 
@@ -214,6 +214,49 @@ Read by `take-step`.
 - A lower branch is never deleted before the stack is merged.
 - A bottom pull request that conflicts with `develop` gets no CI run: rebase it first.
 - Read the CI run with `gh run list`: `gh pr checks` shows nothing after a cancelled run.
+
+## Shell scripts
+
+A person who did not write the script understands it on a first read. These rules hold for a script file, and for a `run` step of a workflow as soon as it needs a function.
+
+| Key | Default |
+|---|---|
+| Header | the script starts with a comment: what it does, its usage line, its inputs (arguments, environment variables, files) |
+| Sections | light comments separate its parts: `# ---- SSH ----` |
+| Functions | each step is a small function named after what it does; its arguments are named in a comment when the name does not say them |
+| Reason | one short comment where the reason is not obvious; no comment repeats the code |
+| Main part | the end of the file reads as the list of the steps |
+| Lines | one action per line; no long line chains several actions |
+| Existing script | a change of a script that breaks these rules reorganizes the part it touches; a full reorganization is a pull request of its own, with no change of behavior |
+
+```bash
+#!/usr/bin/env bash
+# Copies one backup to the archive and checks the copy.
+#
+# Usage: archive-backup.sh <backup file>
+# Input: ARCHIVE_DIR, the directory of the archive.
+set -euo pipefail
+
+backup=$1
+copy=$ARCHIVE_DIR/$(basename "$backup")
+
+# ---- Steps -------------------------------------------------------------------
+
+copy_backup() {
+  cp "$backup" "$copy.partial"
+}
+
+# A partial copy never carries the final name.
+publish_copy() {
+  cmp "$backup" "$copy.partial"
+  mv "$copy.partial" "$copy"
+}
+
+# ---- Run ---------------------------------------------------------------------
+
+copy_backup
+publish_copy
+```
 
 ## Hard rules
 
