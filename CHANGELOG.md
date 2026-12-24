@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/arcorbis/claude-plugins/compare/v1.7.0...v1.8.0) (2026-12-24)
+
+
+### Features
+
+* **arcorbis-workflow:** add the rules for shell scripts ([#104](https://github.com/arcorbis/claude-plugins/issues/104)) ([a727328](https://github.com/arcorbis/claude-plugins/commit/a727328a94dbf76e615387889e5cfc76b7e46089))
+
 ## [1.7.0](https://github.com/arcorbis/claude-plugins/compare/v1.6.0...v1.7.0) (2026-12-23)
 
 
