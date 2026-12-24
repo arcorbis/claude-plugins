@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: 'The HTTP API rules of the arcorbis repositories (owner decisions, 2026-12-08). Use before designing, implementing, reviewing or testing an HTTP API: an endpoint, a route, a resource, a custom action, a long-running operation, search and pagination, ETag and If-Match, Idempotency-Key, error responses, the OpenAPI contract, money fields, or the data access behind an endpoint.'
+description: 'The HTTP API rules of the arcorbis repositories (owner decisions, 2026-12-08 and 2026-12-24). Use before designing, implementing, reviewing or testing an HTTP API: an endpoint, a route, a resource, a custom action, the domain a path starts with, computed figures, a state, a long-running operation, search and pagination, ETag and If-Match, Idempotency-Key, error responses, the OpenAPI contract, money fields, or the data access behind an endpoint.'
 ---
 # api-design
 
@@ -176,6 +176,59 @@ AIP-180 (backwards compatibility), AIP-185 (API versioning).
 - Within a major version, a change only adds: a new optional field, a new resource, a new method, a new error code. Removing or renaming a field, tightening a validation or changing a default is breaking.
 - The drift check of section 9 fails on a breaking change within the same major version.
 
+## 19. Domains
+
+An owner decision of 2026-12-24. No AIP says where computed figures go, nor how one API is split into domains. AIP-124 (resource association) gives the first rule.
+
+- A resource has one home, and one address. A second address for the same rows is a defect: a field or a filter replaces it.
+- A path starts with the domain the resource is about, in the words of the business, never with the screen that shows it: `/api/v1/pay/employers`.
+- A resource several domains use, or that covers several, is in the common part: `/api/v1/common/categories`.
+- `/api/v1/administration` holds what administers the system itself: its accounts and its own settings. A list a person picks from stays with its domain, even when only an administrator changes it. Rights are declared on a resource, never deduced from its address.
+- What the application computes is under `metrics` in its domain, read only: `/api/v1/pay/metrics/months`. A figure drawn from several domains is under the metrics of the common part. The figures of one item are under that item: `/api/v1/brokerage/accounts/{id}/performance`.
+- A resource with exactly one instance under its parent has no id, no create and no delete (AIP-156): `/api/v1/common/account/preferences`. One whose fields are all output only has no update.
+
+## 20. Enumerations and states
+
+AIP-126 (enumerations), AIP-216 (states). Departs on purpose from their upper case: a value is `lower_snake_case`, as a field name is.
+
+- A closed set of values is an enumeration in the contract. A set that changes often is a string, with its values documented.
+- A standard code (section 11) is never replaced by an enumeration.
+- A client accepts a value it does not know: adding one is compatible (section 18).
+- The state of a resource is one output-only field, `status` or a name that ends with `_status`. An action changes it (section 2), never a create or an update.
+- A state that lasts is an adjective (`active`), one that is over a past participle (`succeeded`), one under way an `-ing` form (`running`).
+
+## 21. Lists, ranges and quantities
+
+AIP-144 (repeated fields), AIP-145 (ranges), AIP-141 (quantities).
+
+- A list has a plural name and a documented bound. It holds the ids of other resources, never their bodies.
+- A range of times excludes its end: `start_time`, `end_time`. A range of dates that includes its last day says so: `first_date`, `last_date`. The contract states which one a range is.
+- A quantity names its unit in its last word: `duration_seconds`. Money and ratios have their own types (section 9).
+- A count ends with `_count`.
+
+## 22. Values nobody knows
+
+AIP-149 (unset field values), AIP-129 (server-modified values).
+
+- A value the application does not know is `null`, never zero, an empty text or a guess. The contract declares the field nullable and says when it is null.
+- A field a client sets comes back as it was sent. A value the server chose in its place is another field, output only, prefixed with `effective_`.
+
+## 23. Secrets
+
+AIP-147 (sensitive fields).
+
+- A secret is write only (`writeOnly`): no answer, no revision, no error and no log carries it.
+- A resource that may hold a secret states whether it does, in an output-only boolean that ends with `_set`: `credential_set`.
+- What expires carries `expire_time` (AIP-214).
+
+## 24. Access and retries
+
+AIP-211 (authorization checks), AIP-194 (automatic retry).
+
+- Access is checked before the request is validated: a refused caller learns nothing about the body or the row.
+- A client repeats by itself a safe request, or a `POST` with its `Idempotency-Key`, and only after `503` or a lost connection. `503` carries `Retry-After` when the delay is known.
+- No other error is repeated unchanged.
+
 ## Review list
 
-For each endpoint, check: the path without a trailing slash and the verb after a colon (1, 2), a soft `DELETE` with `:restore` on a resource with a history and a `204` hard `DELETE` only on a disposable one (1), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), scoping, query counts and `slots=True` (10), field names, times and codes (11), standard fields (12), merge patch (13), field behavior in the contract (14), `validate_only` (15), batches (16), revisions (17), and the compatibility of the change (18).
+For each endpoint, check: the path without a trailing slash and the verb after a colon (1, 2), a soft `DELETE` with `:restore` on a resource with a history and a `204` hard `DELETE` only on a disposable one (1), the status codes (1, 3, 5), the `QUERY` body, its declared fields and its `400` (4), `version_field`, `ETag`, `If-Match` with `428` before `404`, `412`, `304` and a read-only `version` (5), `Idempotency-Key` on `POST` (6), the problem types and their registry (7), `serves`, the declared error codes per route and hooks without HTTP code (8), the contract and its drift check (9), scoping, query counts and `slots=True` (10), field names, times and codes (11), standard fields (12), merge patch (13), field behavior in the contract (14), `validate_only` (15), batches (16), revisions (17), the compatibility of the change (18), one home in the right domain (19), enumerations and output-only states (20), names of lists, ranges and quantities (21), `null` where nothing is known (22), write-only secrets (23), and access checked first (24).
