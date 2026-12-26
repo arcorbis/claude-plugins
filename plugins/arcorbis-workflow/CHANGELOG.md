@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-workflow-v1.5.0...arcorbis-workflow-v1.6.0) (2026-12-26)
+
+
+### Features
+
+* **arcorbis-workflow:** state the rules of a merge and of a scheduled job ([#115](https://github.com/arcorbis/claude-plugins/issues/115)) ([12c3834](https://github.com/arcorbis/claude-plugins/commit/12c38344a47a7a137517b6403c3f49c49df7692e))
+
 ## [1.5.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-workflow-v1.4.0...arcorbis-workflow-v1.5.0) (2026-12-24)
 
 
