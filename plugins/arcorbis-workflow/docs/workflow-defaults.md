@@ -204,8 +204,9 @@ Read by `take-step`.
 | Pull request body | the sections `What was wrong`, `What changed`, `Test`, `Mutations`, `Open points` |
 | Pull request fields | the title of the issue, its type label and the milestone of the step, in the repository of the pull request |
 | Status | the step and its pull request move to the role `in review` when the pull request opens |
-| Merge | an agent never merges; the owner merges a whole stack with `gh stack merge <top-pull-request> --yes` |
+| Merge | the owner merges; an agent merges only with the owner's yes, and only after every check ended. For a stack, CI runs once, on the top pull request with the base branch merged in. Then the whole stack merges with `gh stack merge <top-pull-request> --yes` |
 | Heavy runs | one heavy run at a time on a host shared with another project's CI: a full gate, a browser run or a build; the orchestrator tells the orchestrator of the other project first, with `ListAgents` and `SendMessage` |
+| Scheduled jobs | a scheduled job on a self-hosted runner asks for the label `X64`: it runs on the PC |
 
 ### Stack notes
 
