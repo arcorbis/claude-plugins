@@ -109,7 +109,7 @@ gh api graphql -f repository="$REPO_ID" -f title="$TITLE" -F body=@"$FILE" \
 gh api -X PATCH "repos/$REPO/issues/$NUMBER" -F body=@"$FILE"
 ```
 
-Also takes `-f title=`, `-f type=`, `-F milestone=` and `-f 'labels[]='` (the set replaces the current one).
+Also takes `-f title=`, `-f type=`, `-F milestone=` and `-f 'labels[]='` (the set replaces the current one). `-f state=open` opens a closed issue again.
 
 GraphQL fallback, with `ISSUE_ID` the node id:
 

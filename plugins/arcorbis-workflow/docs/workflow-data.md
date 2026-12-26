@@ -51,7 +51,7 @@ The project URL is the one value with no default. A skill resolves it in this or
 | Agents | Mutation testing | Whether and how a test is tried by mutation. | `take-step` |
 | Agents | Codex path | Optional. The document that describes how Codex implements a labelled step, and the label. `none` without Codex. | `take-step` |
 | Agents | Implementer limits, Report items, Review list | The limits of the implementer, the items of its report and the review list of the orchestrator. | `take-step` |
-| Step delivery | Start, Approved design, Stack, First branch, Next branches, Branch name, Direct push, Commit, Push, Pull request body, Pull request fields, Status, Merge, Heavy runs | How a step goes from the role `ready` to a pull request, and who merges. | `take-step` |
+| Step delivery | Start, Approved design, Stack, First branch, Next branches, Branch name, Direct push, Commit, Push, Pull request body, Pull request fields, Status, Merge, Heavy runs, Scheduled jobs | How a step goes from the role `ready` to a pull request, and who merges. | `take-step` |
 | Shell scripts | Header, Sections, Functions, Reason, Main part, Lines, Existing script | How a shell script is written, so that a person understands it on a first read. | `take-step` |
 | Hard rules | one list | What a skill never does. A repository can add to the list, not remove from it. | every skill |
 | Milestone closing | Closes when, Closing line, Closes, Epic, Milestone table | When and how a milestone and an epic close. | `close-milestone` |
