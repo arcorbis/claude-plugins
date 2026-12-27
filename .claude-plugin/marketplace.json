@@ -58,6 +58,20 @@
         "sha": "623c37aff99ce6b672a6aae52a7d004f62298146"
       },
       "strict": false
+    },
+    {
+      "name": "unslop",
+      "description": "Skill that finds and removes the marks of a generated interface: spacing, color, icons, copy, type, layout and motion.",
+      "license": "CC-BY-4.0",
+      "author": { "name": "Damir Sokolovsky", "url": "https://github.com/heydamir" },
+      "homepage": "https://github.com/heydamir/unslop",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop",
+        "ref": "main",
+        "sha": "86c7e48a902b3ebab404a79489efdf16ae068773"
+      },
+      "strict": false
     }
   ]
 }
