@@ -50,7 +50,7 @@ flowchart LR
   marketplace --> githubSkills
   marketplace -- "tag and commit" --> ghStack
   marketplace -- "tag and commit" --> ghPrArtifact
-  marketplace -- "tag and commit" --> unslop
+  marketplace -- "commit" --> unslop
   workflow -- "reads first" --> defaults
   workflow -- "then reads" --> overrides
   workflow -- "runs" --> references
