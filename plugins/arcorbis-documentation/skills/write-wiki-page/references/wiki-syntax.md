@@ -4,12 +4,12 @@ Seen in a browser, with the official image and nothing added.
 
 | Form | Shown |
 |---|---|
-| Mermaid `flowchart`, `sequenceDiagram`, `stateDiagram-v2` | yes |
+| Mermaid `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `classDiagram`, `erDiagram`, `gantt`, `pie`, `gitGraph` | yes |
 | Mermaid `timeline`, `mindmap`, `architecture-beta` | **no**: « Syntax error ». Use draw.io |
 | `$...$` in a line, `$$...$$` on its own lines | yes |
 | A block `math` | **no**: write `$$` |
 | `> [!WARNING]` and the other alerts of GitHub | **no**: plain text. Use the quotes below |
-| An image `.drawio.svg`, `.svg` or `.png` | yes |
+| An image `.svg` or `.png` | yes. An SVG loses its labels in HTML and its embedded source |
 | `<details>`, footnotes, tables, task lists | yes |
 | Tabs, `{.tabset}` | yes |
 | A comment `<!-- ... -->` | kept in the source, not shown |
@@ -49,4 +49,4 @@ LaTeX for a formula, a bound, a key size or an algorithm. Define each symbol in 
 
 ## Images
 
-`page.mjs image <fichier>` sends an image. Its name is in lower case, without accents or spaces. Its alternative text says what the image shows.
+`page.mjs image <fichier>` sends an image, or the `.drawio` source of a drawing. Its name is in lower case, without accents or spaces. Its alternative text says what the image shows.

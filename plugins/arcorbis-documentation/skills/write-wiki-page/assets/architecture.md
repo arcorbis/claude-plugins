@@ -4,7 +4,7 @@
 
 <Ce que c'est, et à quoi ça sert, en deux phrases.>
 
-![<Ce que montre le schéma>](/<nom>.drawio.svg)
+![<Ce que montre le schéma>](/<nom>.svg)
 
 <Ce qu'il faut remarquer sur le schéma, en une phrase.>
 

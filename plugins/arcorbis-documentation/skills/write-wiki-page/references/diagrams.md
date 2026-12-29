@@ -32,6 +32,10 @@ A diagram has one level. A sequence diagram shows a flow, its failure included. 
 | For | Use |
 |---|---|
 | a sequence, a state machine, a small flow | Mermaid, with the types of [wiki-syntax.md](wiki-syntax.md) |
-| a map, a network, nested zones, a timeline | draw.io, as `<nom>.drawio.svg`: it is an image, and draw.io opens it again |
+| a map, a network, nested zones, a timeline | draw.io, as two files: `<nom>.drawio`, the source, and `<nom>.svg`, the image that the page shows |
+
+The wiki cleans each SVG that it receives. It drops the source that draw.io puts inside the image, and every label written in HTML. So the source is a file of its own, and the export has « Formatted Text » off for each label: the labels are then `<text>`.
+
+To change a drawing, take its `.drawio` from the wiki, change it in draw.io, export it again and send both files.
 
 Look at each diagram in the wiki, on the width of a phone too. An arrow that crosses a box, a cut label or a bomb of Mermaid is a fault.
