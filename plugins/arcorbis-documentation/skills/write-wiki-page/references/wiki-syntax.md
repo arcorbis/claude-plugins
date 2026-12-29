@@ -6,6 +6,7 @@ Seen in a browser, with the official image and nothing added.
 |---|---|
 | Mermaid `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `classDiagram`, `erDiagram`, `gantt`, `pie`, `gitGraph` | yes |
 | Mermaid `timeline`, `mindmap`, `architecture-beta` | **no**: « Syntax error ». Use draw.io |
+| `actor` in a sequence diagram | **no**: « Syntax error ». Write `participant` |
 | `$...$` in a line, `$$...$$` on its own lines | yes |
 | A block `math` | **no**: write `$$` |
 | `> [!WARNING]` and the other alerts of GitHub | **no**: plain text. Use the quotes below |
