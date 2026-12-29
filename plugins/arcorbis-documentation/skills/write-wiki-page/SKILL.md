@@ -33,6 +33,15 @@ Three rules of `developer-docs` change here:
 10. **Write the page**, open it in the wiki, and look at each diagram, formula and image.
 11. **Report** in the issue: the link of each page, how each check was made, and what stays unsure.
 
+## When the owner corrects a page
+
+A correction on one page is a rule for all of them (owner, 2026-12-29). Without waiting for him to ask:
+
+1. Correct the page, then every page and draft with the same fault.
+2. Write the rule in this skill, and in the templates of `assets/` when it changes the shape of a page.
+3. Put it in the `check` of `wiki/page.mjs` when a program can see the fault.
+4. Tell him where the rule is now.
+
 ## Before the write
 
 - [ ] The first paragraph says what the reader learns or does here.
