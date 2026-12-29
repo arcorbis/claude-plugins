@@ -6,7 +6,7 @@ The skill `stop-slop-fr` holds the register of a French academic text, with its 
 
 - A definition is not superfluous: a course defines every notion that it uses.
 - A connector stays when it carries the reasoning: « or », « donc », « cependant », « il suffit de ». A proof needs them.
-- A source is a number in brackets, `[4]`, not « Auteur (Année) ».
+- A source is a key in brackets, `[HRRV15]`, not « Auteur (Année) ».
 
 ## Voice
 
@@ -15,8 +15,21 @@ The skill `stop-slop-fr` holds the register of a French academic text, with its 
 - **Sentences that lean on each other.** Each one takes up something of the one before. A run of short sentences without a link reads like notes.
 - **Paragraphs of four to eight sentences, one argument each.** The first sentence says what is at stake, the others reason, and the last one gives the consequence or opens the next question.
 - **No list in the reasoning.** A list serves an algorithm, the steps of a protocol or a set of cases. If the ideas have a logical link, the link is written.
-- **No bold in the text.** Bold is for the head of a numbered statement. A notion is in italics at its definition, and there only.
+- **No bold in the text.** Bold is for the head of a statement. A notion is in italics at its definition, and there only.
 - **A title names a notion:** « Le chiffrement d'un flux », not « Pourquoi découper ? ».
+
+## Example first, then the definition
+
+The owner asked for simple explanations by example (2026-12-29). They come in the same register as the rest, and take nothing from its rigour.
+
+- **Each notion opens on a small instance** that the reader follows without the notion: three blocks of one word, two machines, one row of a table. Its values fit in the head. The text says what happens in it, then the definition names it.
+- **The instance comes back.** The definition is read on it at once, and the case that breaks the naive construction is a case of this instance.
+- **The simple example is not the worked example.** The first one makes the idea visible, in a paragraph. The second one computes the real thing, in its own section.
+- **An analogy is allowed once per notion,** when the text says where it stops being true.
+
+## A picture for each mechanism
+
+What moves, is nested, follows an order or changes state has its figure, beside the paragraph that explains it. The text calls the figure and says what to look at. [diagrams.md](diagrams.md) chooses the tool: Mermaid for an exchange or a state, draw.io for a layout. A figure takes the values of the simple example, so that both say the same thing.
 
 ## Reasoning
 
@@ -26,9 +39,9 @@ The skill `stop-slop-fr` holds the register of a French academic text, with its 
 - **The intuition does not replace the exact statement.** Both are there, and the text says which is which.
 - **A limit is stated with the result:** what the proposition does not say.
 
-## Numbered statements
+## Named statements
 
-`**Définition 4.1** (flux chiffré).` The number is the section, then the rank. All kinds share one count, so 4.2 follows 4.1 whatever their kinds. The text calls each one by its number: « d'après la proposition 4.2 ».
+`**Définition** (flux chiffré).` Each statement has a name, unique in the course, and no number: a number goes stale at the first change of order, and so does a section or an exercise with one (owner, 2026-12-29). The text calls a statement by its name: « d'après l'hypothèse d'authenticité », « la remarque sur la lecture au fil de l'eau ». A section is called by a link on its title.
 
 | Kind | Holds |
 |---|---|
@@ -36,7 +49,7 @@ The skill `stop-slop-fr` holds the register of a French academic text, with its 
 | Hypothèse | what the security or the correctness rests on |
 | Proposition, théorème, lemme | a statement that can be proved, with its hypotheses. *Théorème* is for the main result |
 | Preuve | right after, and it ends with □. A proof too long is replaced by its idea and the reference of the full one |
-| Algorithme | inputs, outputs, numbered steps. Its correctness, then its cost |
+| Algorithme | inputs, outputs, steps in an ordered list. Its correctness, then its cost |
 | Exemple | an instance with values |
 | Remarque | what the statement does not say, or a frequent confusion |
 
@@ -55,11 +68,11 @@ The skill `worked-example-fading-designer` gives the method.
 
 The skill `practice-problem-sequence-designer` gives the order, and `erroneous-example-designer` the wrong solutions to correct.
 
-From four to eight, each with its kind: application directe, raisonnement, démonstration, critique d'une solution fausse, ouverture. The page alone is enough to solve them, except the last one. The correction is written out like the course, folded in `<details>`, and says why the likely wrong answer is wrong.
+From four to eight, each with a name and its kind, `**Exercice** (la taille d'une copie, application directe).` The kinds: application directe, raisonnement, démonstration, critique d'une solution fausse, ouverture. The page alone is enough to solve them, except the last one. The correction is written out like the course, folded in `<details>`, and says why the likely wrong answer is wrong.
 
 ## The references
 
-Numbered in the order of their first citation: authors, title in italics, place, year, and the section that was read. The number is a link to the list: `[[4]](#références)`. Only what the text cites, and only what was opened. Each one is the original: the paper, the standard, the manual. A course has no footnote for a source.
+A list in the order of the keys: key, authors, title in italics, place, year, and the section that was read. The key is the name that specialists use, `[RFC 8439]` or `[age]`, or the initials of the authors and the year, `[HRRV15]`. In the text it is a link to the list: `[[HRRV15]](#références)`. Only what the text cites, and only what was opened. Each one is the original: the paper, the standard, the manual. A course has no footnote for a source.
 
 A « Notes bibliographiques » section says where each idea comes from, who found it, what came before, and what to read next.
 
@@ -67,6 +80,8 @@ A « Notes bibliographiques » section says where each idea comes from, who foun
 
 - [ ] Read three paragraphs aloud. If they sound like a slide or like a manual, write them again.
 - [ ] Take out the headings and the statements. The text that is left still reasons from its start to its end.
+- [ ] Every notion has its simple example before its definition, and every mechanism its figure.
+- [ ] No number in a title, a statement, an exercise or a reference.
 - [ ] Every notion is defined before it is used, and every symbol is in the notations.
 - [ ] Every statement has its proof, its idea of proof or its reference.
 - [ ] The values of the example come from a run, and an other session finds them again.

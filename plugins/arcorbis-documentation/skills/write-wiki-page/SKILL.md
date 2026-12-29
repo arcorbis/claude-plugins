@@ -36,9 +36,10 @@ Three rules of `developer-docs` change here:
 ## Before the write
 
 - [ ] The first paragraph says what the reader learns or does here.
-- [ ] Each claim about the project has its file or its issue in `sources`. Each claim about a technology has a footnote to a primary source, or its numbered reference in a course.
+- [ ] Each claim about the project has its file or its issue in `sources`. Each claim about a technology has a footnote to a primary source, or its reference by key in a course.
 - [ ] Each command was run, or was copied from the file that it names, or carries `<!-- à essayer -->`.
 - [ ] Each command that changes, stops or deletes something says so before its block.
 - [ ] No version number, date of « aujourd'hui », « nouveau », « prévu » or « bientôt ».
+- [ ] No number or code in a title, a path or the name of a statement. `check` refuses the first two. The page `/cours` gives the order of reading.
 - [ ] No secret, private address, real amount, account number or name of another person.
 - [ ] A fact that another page owns is a link and one sentence.
