@@ -4,17 +4,19 @@
 
 <Ce que c'est, et à quoi ça sert, en deux phrases.>
 
-![<Ce que montre le schéma>](/<nom>.svg)
+```diagram
+<la ligne de `page.mjs drawing <nom>.svg`>
+```
 
 <Ce qu'il faut remarquer sur le schéma, en une phrase.>
 
-## Les parties
+## Machines
 
 | Partie | Rôle | Où elle tourne |
 |---|---|---|
 | <nom> | <rôle> | <machine, utilisateur> |
 
-## Le chemin d'une requête
+## Trajet d'une requête
 
 ```mermaid
 sequenceDiagram
@@ -25,14 +27,14 @@ sequenceDiagram
 
 1. <Chaque étape du schéma, avec ce qui la vérifie.>
 
-## Quand une partie tombe
+## Pannes
 
 | Panne | Effet | Signe | Retour |
 |---|---|---|---|
 | <partie> | <ce qui ne marche plus> | <alerte ou message> | <lien vers la page de maintenance> |
 
-## Aller plus loin
+## Voir aussi
 
-- **Pourquoi c'est ainsi :** <liens vers les décisions>
-- **Comment ça marche :** <liens vers les cours>
-- **Comment s'en servir :** <liens vers les pages de maintenance>
+- **Maintenance :** <liens>
+- **Décisions :** <liens>
+- **Cours :** <liens>

@@ -4,7 +4,7 @@
 
 <Ce que cette page permet de faire, et quand s'en servir.>
 
-## Ce qu'il faut
+## Prérequis
 
 - **Machine :** <où lancer les commandes>
 - **Utilisateur :** <sous quel compte>
@@ -37,16 +37,18 @@
 
 <La commande ou la page qui montre que c'est fait, et ce qu'on y lit.>
 
-## Revenir en arrière
+## Annuler
 
 <Les commandes, ou « rien à défaire » et pourquoi.>
 
-## Si ça échoue
+## Erreurs
 
 | Message | Cause | Quoi faire |
 |---|---|---|
 | `<message exact>` | <cause> | <commande ou lien> |
 
-## Aller plus loin
+## Voir aussi
 
-- <Liens vers l'architecture, la décision et le cours.>
+- **Architecture :** <liens>
+- **Décisions :** <liens>
+- **Cours :** <liens>

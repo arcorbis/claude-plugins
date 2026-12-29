@@ -7,7 +7,7 @@
 - **Both directions.** An architecture page links to the maintenance pages, the decisions and the courses of its parts, and each of them links back.
 - **The text of a link names its target:** « les [copies de PostgreSQL](/maintenance/postgresql/copies) », never « ici » or a bare address.
 - **An internal link is absolute** and has no extension: `/cours/cloudflare-tunnel`. An anchor is allowed: `/architecture/reseau#les-flux`.
-- **A page that is planned** can be linked before it exists. `check` lists it as a warning.
+- **A page that is planned** can be linked before it exists. `check` lists it as a warning. The reader sees plain text, which becomes a link when the page appears.
 - **A path of a repository** is a link to the file on `main`. A link to a line breaks at the next change: name the function or the section instead.
 - **An issue** is written `depot#123`, as a link.
 - **An external link** goes to a primary source: the specification, the manual, the vendor, the paper. A blog is a source only for what its author did.

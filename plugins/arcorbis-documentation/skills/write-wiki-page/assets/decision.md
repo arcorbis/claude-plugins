@@ -4,11 +4,11 @@
 
 <Le sujet, et ce qui est en vigueur, en deux phrases.>
 
-| Question | En vigueur | Depuis |
+| Sujet | Choix | Depuis |
 |---|---|---|
-| <question> | [<choix>](#<ancre>) | <date> |
+| <sujet> | [<choix>](#<ancre>) | <date> |
 
-## <Le choix, en une phrase>
+## <Le choix, en quelques mots>
 
 **En vigueur.** <Ou : « Remplacée par [<choix>](#<ancre>), le <date>. »>
 
@@ -28,6 +28,7 @@
 
 **Sources :** <liens vers les issues et les PR>
 
-## Aller plus loin
+## Voir aussi
 
-- <Liens vers l'architecture et les cours.>
+- **Architecture :** <liens>
+- **Cours :** <liens>

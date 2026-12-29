@@ -1,13 +1,20 @@
 # The four kinds of page
 
-| Kind | Folder | It answers | Template |
+| Kind | Folder | It holds | Template |
 |---|---|---|---|
-| Architecture | `/architecture` | Comment est-ce fait ? | `assets/architecture.md` |
-| Maintenance | `/maintenance` | Comment je fais ? | `assets/maintenance.md` |
-| Décision | `/decisions` | Pourquoi c'est ainsi ? | `assets/decision.md` |
-| Cours | `/cours` | Comment ça marche, depuis le début ? | `assets/cours.md` |
+| Architecture | `/architecture` | the parts and how they fit | `assets/architecture.md` |
+| Maintenance | `/maintenance` | the commands | `assets/maintenance.md` |
+| Décision | `/decisions` | the choices and the refused options | `assets/decision.md` |
+| Cours | `/cours` | the theory of a technology | `assets/cours.md` |
 
 A page explains, operates, justifies or teaches. The three others are one link away.
+
+**A front page** (`/`, `/maintenance`, `/decisions`, `/cours`) is the exception: general words, and links to the pages under it. It explains nothing.
+
+```md
+- [Réseau *Machines, adresses, pare-feu*](/architecture/reseau)
+{.links-list}
+```
 
 ## Architecture
 
@@ -42,9 +49,9 @@ The notes of a university lecture, for a developer who never studied the subject
 4. **A worked example** with real values.
 5. **Étude de cas.** The files of the project that use it, read with the notions of the course: which definition each choice instantiates, and which hypothesis it relies on.
 6. **Analyse.** What is guaranteed, under which hypotheses, the known attacks, the failures, the cost.
-7. **Les autres constructions.** What the project could have used, compared on the properties of the course, with a link to the decision.
+7. **Alternatives.** What the project could have used, compared on the properties of the course, with a link to the decision.
 8. **Erreurs fréquentes.** Statements that look true, each one refuted.
 9. **Exercices**, with their corrections.
-10. **Notes bibliographiques** and **Références**.
+10. **Notes** and **Références**.
 
 The reader solves the exercises with the page alone.

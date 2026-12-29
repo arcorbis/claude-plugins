@@ -36,7 +36,7 @@
 
 ## <Notion suivante>
 
-## Un exemple complet
+## Exemple complet
 
 <Les valeurs choisies, le programme qui a fait les calculs, puis chaque étape avec son résultat et sa raison.>
 
@@ -44,7 +44,7 @@ $$
 <calcul>
 $$
 
-## Étude de cas : <la partie du projet>
+## Étude de cas
 
 <Les fichiers du projet lus avec les notions du cours, chacun par un lien. Quelle définition chaque choix instancie, sur quelle hypothèse il repose.>
 
@@ -52,7 +52,7 @@ $$
 
 <Ce qui est garanti et sous quelles hypothèses, les attaques connues, les pannes, le coût.>
 
-## Les autres constructions
+## Alternatives
 
 <Ce que le projet aurait pu employer, comparé sur les propriétés du cours, et le lien vers la décision.>
 
@@ -76,7 +76,7 @@ $$
 
 **Exercice** (<nom>, critique). <Une solution fausse. Trouver l'erreur et la corriger.>
 
-## Notes bibliographiques
+## Notes
 
 <D'où vient chaque idée, ce qui l'a précédée, ce qu'il faut lire ensuite.>
 

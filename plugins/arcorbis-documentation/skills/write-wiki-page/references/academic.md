@@ -16,7 +16,7 @@ The skill `stop-slop-fr` holds the register of a French academic text, with its 
 - **Paragraphs of four to eight sentences, one argument each.** The first sentence says what is at stake, the others reason, and the last one gives the consequence or opens the next question.
 - **No list in the reasoning.** A list serves an algorithm, the steps of a protocol or a set of cases. If the ideas have a logical link, the link is written.
 - **No bold in the text.** Bold is for the head of a statement. A notion is in italics at its definition, and there only.
-- **A title names a notion:** « Le chiffrement d'un flux », not « Pourquoi découper ? ».
+- **A title names a notion** in a few words: « Flux chiffré », not « Pourquoi découper ? ».
 
 ## Example first, then the definition
 
@@ -74,7 +74,7 @@ From four to eight, each with a name and its kind, `**Exercice** (la taille d'un
 
 A list in the order of the keys: key, authors, title in italics, place, year, and the section that was read. The key is the name that specialists use, `[RFC 8439]` or `[age]`, or the initials of the authors and the year, `[HRRV15]`. In the text it is a link to the list: `[[HRRV15]](#références)`. Only what the text cites, and only what was opened. Each one is the original: the paper, the standard, the manual. A course has no footnote for a source.
 
-A « Notes bibliographiques » section says where each idea comes from, who found it, what came before, and what to read next.
+A « Notes » section says where each idea comes from, who found it, what came before, and what to read next.
 
 ## Before the write
 
