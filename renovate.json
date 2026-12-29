@@ -6,8 +6,16 @@
       "description": "Third-party plugins in the marketplace, pinned by tag and commit.",
       "customType": "regex",
       "managerFilePatterns": ["/^\\.claude-plugin/marketplace\\.json$/"],
-      "matchStrings": ["\"repo\": \"(?<depName>[^\"]+)\",\\s*\"ref\": \"(?<currentValue>[^\"]+)\",\\s*\"sha\": \"(?<currentDigest>[0-9a-f]{40})\""],
+      "matchStrings": ["\"repo\": \"(?<depName>[^\"]+)\",\\s*\"ref\": \"(?<currentValue>v?[0-9][^\"]*)\",\\s*\"sha\": \"(?<currentDigest>[0-9a-f]{40})\""],
       "datasourceTemplate": "github-tags"
+    },
+    {
+      "description": "A third-party plugin without a release, pinned by the commit of its branch.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.claude-plugin/marketplace\\.json$/"],
+      "matchStrings": ["\"repo\": \"(?<depName>[^\"]+)\",\\s*\"ref\": \"(?<currentValue>main)\",\\s*\"sha\": \"(?<currentDigest>[0-9a-f]{40})\""],
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "datasourceTemplate": "git-refs"
     }
   ],
   "packageRules": [
