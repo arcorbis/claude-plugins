@@ -89,17 +89,74 @@
       "strict": false
     },
     {
-      "name": "prose-style",
-      "description": "Skill for plain English prose, sentence by sentence.",
-      "license": "CC0-1.0",
-      "author": { "name": "Kerrick Long", "url": "https://github.com/Kerrick" },
-      "homepage": "https://github.com/Kerrick/technical-writing-agent-skills",
+      "name": "humanizer-fr",
+      "description": "Skill that finds and removes the marks of generated text in French prose.",
+      "license": "MIT",
+      "author": { "name": "Stéphane Ferreira", "url": "https://github.com/ferr079" },
+      "homepage": "https://github.com/ferr079/humanizer-fr",
+      "source": {
+        "source": "github",
+        "repo": "ferr079/humanizer-fr",
+        "ref": "v3.0.0",
+        "sha": "c5d0e8b5f4f39554843af48b9bc00f65b06ea6b4"
+      }
+    },
+    {
+      "name": "stop-slop-fr",
+      "description": "Skill for French academic prose: register, sources, connectors and structures to avoid.",
+      "license": "MIT",
+      "author": { "name": "Johnny Ramananjatovo", "url": "https://github.com/Whitemes" },
+      "homepage": "https://github.com/Whitemes/stop-slop-fr",
+      "source": {
+        "source": "github",
+        "repo": "Whitemes/stop-slop-fr",
+        "ref": "v0.2.0",
+        "sha": "22fda458efc6b80e06384a9ea909672aeca6557d"
+      },
+      "strict": false
+    },
+    {
+      "name": "worked-example-fading-designer",
+      "description": "Skill for the worked examples of a course: each step with its reason, then steps left to the reader.",
+      "license": "CC-BY-SA-4.0",
+      "author": { "name": "Gareth Manning", "url": "https://github.com/GarethManning" },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/Kerrick/technical-writing-agent-skills.git",
-        "path": "skills/prose-style",
-        "ref": "v1.2.0",
-        "sha": "cf5781ea06a08e9cbe7a4b333eedc6e598cdeaee"
+        "url": "https://github.com/GarethManning/education-agent-skills.git",
+        "path": "plugins/edu-core/skills/worked-example-fading-designer",
+        "ref": "v3.2.0",
+        "sha": "b7b038a6cbc0a9d7eda5bfb56a08825176c5b1ef"
+      },
+      "strict": false
+    },
+    {
+      "name": "practice-problem-sequence-designer",
+      "description": "Skill for the exercises of a course, from the direct use of an idea to a new problem.",
+      "license": "CC-BY-SA-4.0",
+      "author": { "name": "Gareth Manning", "url": "https://github.com/GarethManning" },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/GarethManning/education-agent-skills.git",
+        "path": "plugins/edu-core/skills/practice-problem-sequence-designer",
+        "ref": "v3.2.0",
+        "sha": "b7b038a6cbc0a9d7eda5bfb56a08825176c5b1ef"
+      },
+      "strict": false
+    },
+    {
+      "name": "erroneous-example-designer",
+      "description": "Skill for the wrong examples of a course, which the reader has to find and explain.",
+      "license": "CC-BY-SA-4.0",
+      "author": { "name": "Gareth Manning", "url": "https://github.com/GarethManning" },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/GarethManning/education-agent-skills.git",
+        "path": "plugins/edu-ai/skills/erroneous-example-designer",
+        "ref": "v3.2.0",
+        "sha": "b7b038a6cbc0a9d7eda5bfb56a08825176c5b1ef"
       },
       "strict": false
     }
