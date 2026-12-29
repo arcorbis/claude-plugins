@@ -39,6 +39,7 @@ flowchart LR
   ghStack["gh-stack<br/>github/gh-stack"]
   ghPrArtifact["gh-pr-artifact<br/>github/gh-pr-artifact"]
   unslop["unslop<br/>heydamir/unslop"]
+  technicalWriting["developer-docs, prose-style<br/>Kerrick/technical-writing-agent-skills"]
   consumer["Repository of the organization<br/>.claude/settings.json"]
   overrides["docs/workflow.md<br/>of that repository"]
   github[("GitHub<br/>issues, project, pull requests")]
@@ -51,6 +52,7 @@ flowchart LR
   marketplace -- "tag and commit" --> ghStack
   marketplace -- "tag and commit" --> ghPrArtifact
   marketplace -- "commit" --> unslop
+  marketplace -- "tag and commit" --> technicalWriting
   workflow -- "reads first" --> defaults
   workflow -- "then reads" --> overrides
   workflow -- "runs" --> references
@@ -61,7 +63,7 @@ flowchart LR
   classDef platformNode fill:#E3E8F1,stroke:#14233D,color:#14233D
   class marketplace,workflow,api,observability,githubSkills,defaults,references sharedNode
   class consumer,overrides appNode
-  class ghStack,ghPrArtifact,unslop,github platformNode
+  class ghStack,ghPrArtifact,unslop,technicalWriting,github platformNode
   style repository fill:#4B2BD61A,stroke:#4B2BD6
 ```
 
@@ -95,6 +97,7 @@ flowchart LR
 | `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
 | `gh-pr-artifact` | [`github/gh-pr-artifact`](https://github.com/github/gh-pr-artifact), MIT |
 | `unslop` | [`heydamir/unslop`](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. It has no release, so its pin is a commit of `main` |
+| `developer-docs`, `prose-style` | [`Kerrick/technical-writing-agent-skills`](https://github.com/Kerrick/technical-writing-agent-skills) by Kerrick Long, CC0 1.0. Each plugin takes one folder of `skills/`, and leaves the other skills of that repository out |
 
 ## Versions
 
