@@ -167,7 +167,7 @@ An epic or a milestone issue of size `XL` is not split: only a step is.
 
 | Key | Default |
 |---|---|
-| Decision comment | `Decision (owner, YYYY-MM-DD): <meaning>.` then `Effect: <change>.`, three lines at most |
+| Decision comment | `Decision (owner, YYYY-MM-DD): <meaning>.` then `Effect: <change>.`, then `Refused: <option, and its reason>.` when options were compared, four lines at most |
 | Project change comment | `Project change: Status -> <option>`, written by a session that cannot reach the project, which is a session with `CLAUDE_CODE_REMOTE=true` |
 
 ## Agents
@@ -278,6 +278,7 @@ Read by `close-milestone`.
 | Closes | the milestone issue, then its GitHub milestone in each repository that holds a step once it has no open issue |
 | Epic | closed with one line naming its milestones when its last milestone issue closes |
 | Milestone table | the milestone is marked done and its issue linked in the milestone table of the epic |
+| Documentation | the wiki of the organization: the skill `write-wiki-page` of the plugin `arcorbis-documentation`, and `wiki/page.mjs` of `arcorbis/homelab-infra`, whose `stale` names the pages to read again, `write` writes one, and `check --all` checks them all |
 
 ## Release
 
