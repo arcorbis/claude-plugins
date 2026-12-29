@@ -38,7 +38,7 @@ The notes of a university lecture, for a developer who never studied the subject
 
 1. **Introduction.** A real problem of the project, the question that it raises, the history of the subject in a paragraph, what the reader can demonstrate or do at the end, and the prerequisites as links.
 2. **Notations.**
-3. **The theory**, in as many sections as there are notions: the difficulty, the naive answer and what breaks it, the definition, the construction, its properties with their proofs, down to the messages, the fields and the states.
+3. **The theory**, in as many sections as there are notions: a small example, the difficulty, the naive answer and what breaks it, the definition, the construction, its properties with their proofs and a figure, down to the messages, the fields and the states.
 4. **A worked example** with real values.
 5. **Étude de cas.** The files of the project that use it, read with the notions of the course: which definition each choice instantiates, and which hypothesis it relies on.
 6. **Analyse.** What is guaranteed, under which hypotheses, the known attacks, the failures, the cost.
