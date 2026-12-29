@@ -34,17 +34,17 @@ One section per decision, from the oldest to the one in force: the question, the
 
 ## Cours
 
-A lecture of a university, for a developer who never studied the subject. **As long as the subject needs.**
+The notes of a university lecture, for a developer who never studied the subject, in the prose of [academic.md](academic.md). **As long as the subject needs:** several thousand words are normal, and a long subject makes several pages.
 
-1. **A real problem of the project**, before any theory.
-2. **The prerequisites**, as links to their courses.
-3. **The theory from zero**, one idea at a time, down to the exact mechanism: the messages, the fields, the algorithm, the states. No step is « magique ».
-4. **A worked example** with real messages or bytes, on values made up for the page.
-5. **In the project:** each file that uses it, with a link, and what each line does.
-6. **What it protects and does not protect**, its limits, its failures, the known attacks.
-7. **The common mistakes:** the wrong form, marked inside its block, then the right one and why.
-8. **What the project could have used**, with a link to the decision.
-9. **Five exercises**, from recall to reasoning, with their answers in `<details>`.
-10. **The primary sources**, each with one line on what it brings.
+1. **Introduction.** A real problem of the project, the question that it raises, the history of the subject in a paragraph, what the reader can demonstrate or do at the end, and the prerequisites as links.
+2. **Notations.**
+3. **The theory**, in as many sections as there are notions: the difficulty, the naive answer and what breaks it, the definition, the construction, its properties with their proofs, down to the messages, the fields and the states.
+4. **A worked example** with real values.
+5. **Étude de cas.** The files of the project that use it, read with the notions of the course: which definition each choice instantiates, and which hypothesis it relies on.
+6. **Analyse.** What is guaranteed, under which hypotheses, the known attacks, the failures, the cost.
+7. **Les autres constructions.** What the project could have used, compared on the properties of the course, with a link to the decision.
+8. **Erreurs fréquentes.** Statements that look true, each one refuted.
+9. **Exercices**, with their corrections.
+10. **Notes bibliographiques** and **Références**.
 
-The reader answers the exercises with the page alone.
+The reader solves the exercises with the page alone.

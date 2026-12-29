@@ -71,7 +71,7 @@ flowchart LR
 
 - A skill holds a workflow. The facts of a repository (project, fields, labels, issue forms) stay in that repository's `docs/workflow.md`.
 - `arcorbis-github` holds skills adapted from `github/awesome-copilot`, whose MIT license is in its `NOTICE`.
-- `arcorbis-documentation` works with `developer-docs`, which gives the structure of a page. Its rules on diagrams are adapted from `TheDivic/technical-writer`, whose MIT license is in its `NOTICE`.
+- `arcorbis-documentation` works with the six third-party skills on writing. `developer-docs` gives the structure of a page, `humanizer-fr` and `stop-slop-fr` correct its French, and the three skills for courses give its examples and its exercises. Its rules on diagrams are adapted from `TheDivic/technical-writer`, whose MIT license is in its `NOTICE`.
 - The skills of `arcorbis-workflow` call GitHub through the `gh` commands of `references/`, REST first.
 
 ### Release

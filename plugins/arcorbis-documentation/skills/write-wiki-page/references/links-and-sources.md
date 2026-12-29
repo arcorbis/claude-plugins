@@ -25,7 +25,7 @@ The page starts with a comment, which the reader does not see. `stale` reads it 
 ```
 
 - List each file and each issue that a claim of the page rests on, and no other.
-- Cite a primary source in a footnote, where the claim is: `[^rfc]`. The section « Sources » lists them again, with one line on what each brings.
+- Cite a primary source in a footnote, where the claim is: `[^rfc]`. The section « Sources » lists them again, with one line on what each brings. A course uses numbered references instead: see [academic.md](academic.md).
 - Open a source before citing it. A source that could not be opened is not cited.
 - When two sources disagree, the code that runs wins, and the page says so when the reader could meet the other.
 - Quote a few words at most. Explain the rest in the words of the page.

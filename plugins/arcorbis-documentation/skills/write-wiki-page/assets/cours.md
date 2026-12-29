@@ -2,73 +2,80 @@
 - arcorbis/<depot>/<fichier>
 -->
 
-<La question à laquelle ce cours répond, et ce que tu sauras expliquer à la fin.>
+## 1. Introduction
 
-**Avant de commencer :** <liens vers les cours prérequis, ou « rien ».>
+<Un ou deux paragraphes : la situation réelle du projet, la question qu'elle pose, et pourquoi la réponse évidente ne suffit pas.>
 
-## Le problème
+<Un paragraphe d'histoire : qui a posé ce problème, quand, et ce que les premières réponses avaient d'insuffisant [[1]](#références).>
 
-<Une situation réelle du projet, et ce qui casse sans cette technologie.>
+À l'issue de ce cours, on sait <démontrer, calculer ou construire quelque chose de précis>. On suppose connus <liens vers les cours prérequis>.
 
-## La théorie
+## 2. Notations
 
-### <Première idée>
+<Un paragraphe, ou un tableau si elles sont plus de cinq. Chaque symbole, son type et son unité.>
 
-<Une idée par section, de zéro jusqu'au mécanisme exact.>
+## 3. <Première notion>
+
+<La difficulté. La construction naïve. Le cas ou l'attaque qui la met en échec.>
+
+**Définition 3.1** (<nom>). On appelle *<notion>* <énoncé exact, avec ses conditions et ses cas limites>.
+
+<Ce que la définition apporte, et le rôle de chacune de ses parties.>
+
+**Hypothèse 3.2** (<nom>). <Ce qui est admis, et d'où cela vient.>
+
+**Proposition 3.3** (<nom>). Sous l'hypothèse 3.2, <énoncé>.
+
+*Preuve.* <Raisonnement, qui dit où l'hypothèse sert.> □
+
+**Remarque 3.4.** <Ce que la proposition ne dit pas.>
+
+## 4. <Notion suivante>
+
+## 5. Un exemple complet
+
+<Les valeurs choisies, le programme qui a fait les calculs, puis chaque étape avec son résultat et sa raison.>
 
 $$
-<formule, quand il y en a une>
+<calcul>
 $$
 
-<Ce que désigne chaque symbole.>
+## 6. Étude de cas : <la partie du projet>
 
-## Un exemple, pas à pas
+<Les fichiers du projet lus avec les notions du cours, chacun par un lien. Quelle définition chaque choix instancie, sur quelle hypothèse il repose.>
 
-```mermaid
-sequenceDiagram
-  participant A as <acteur>
-  participant B as <acteur>
-  A->>B: <message exact>
-```
+## 7. Analyse
 
-<Les vrais messages ou octets, sur des valeurs inventées, expliqués un par un.>
+<Ce qui est garanti et sous quelles hypothèses, les attaques connues, les pannes, le coût.>
 
-## Dans le projet
+## 8. Les autres constructions
 
-| Fichier | Ce qu'il fait |
-|---|---|
-| [`<fichier>`](https://github.com/arcorbis/<depot>/blob/main/<fichier>) | <rôle> |
+<Ce que le projet aurait pu employer, comparé sur les propriétés du cours, et le lien vers la décision.>
 
-## Ce que ça protège, et ce que ça ne protège pas
+## 9. Erreurs fréquentes
 
-<Les limites, les pannes, les attaques connues.>
+« <Un énoncé qui paraît vrai.> » <La réfutation, avec le contre-exemple.>
 
-## Les erreurs courantes
+## 10. Exercices
 
-```text
-# Faux : <pourquoi>
-<forme fausse>
-```
+**Exercice 1** (application directe). <Énoncé, à l'infinitif.>
 
-```text
-# Juste
-<forme juste>
-```
+<details><summary>Correction</summary>
 
-## Les autres choix possibles
+<Correction rédigée.>
 
-<Ce que le projet aurait pu utiliser, et le lien vers la décision.>
+</details>
 
-## Exercices
+**Exercice 2** (raisonnement). <Énoncé.>
 
-1. <Question>
+**Exercice 3** (démonstration). <Énoncé.>
 
-   <details><summary>Réponse</summary>
+**Exercice 4** (critique). <Une solution fausse. Trouver l'erreur et la corriger.>
 
-   <Réponse et raisonnement.>
+## 11. Notes bibliographiques
 
-   </details>
+<D'où vient chaque idée, ce qui l'a précédée, ce qu'il faut lire ensuite.>
 
-## Sources
+## Références
 
-- [<Titre>](<adresse>) : <ce qu'elle apporte>
+1. <Auteurs>, *<Titre>*, <lieu>, <année>. <Section lue.> <adresse>
