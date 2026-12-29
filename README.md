@@ -32,6 +32,7 @@ flowchart LR
     api["arcorbis-api<br/>api-design"]
     observability["arcorbis-observability<br/>logging"]
     githubSkills["arcorbis-github<br/>github-actions-hardening,<br/>diagnose-ci-gate, secret-scanning"]
+    documentation["arcorbis-documentation<br/>write-wiki-page"]
     defaults["workflow-defaults.md"]
     references["references/<br/>gh calls"]
   end
@@ -49,6 +50,7 @@ flowchart LR
   marketplace --> api
   marketplace --> observability
   marketplace --> githubSkills
+  marketplace --> documentation
   marketplace -- "tag and commit" --> ghStack
   marketplace -- "tag and commit" --> ghPrArtifact
   marketplace -- "commit" --> unslop
@@ -61,7 +63,7 @@ flowchart LR
   classDef sharedNode fill:#ECE8FD,stroke:#4B2BD6,color:#14233D
   classDef appNode fill:#F8EDD3,stroke:#B98A3C,color:#14233D
   classDef platformNode fill:#E3E8F1,stroke:#14233D,color:#14233D
-  class marketplace,workflow,api,observability,githubSkills,defaults,references sharedNode
+  class marketplace,workflow,api,observability,githubSkills,documentation,defaults,references sharedNode
   class consumer,overrides appNode
   class ghStack,ghPrArtifact,unslop,writing,github platformNode
   style repository fill:#4B2BD61A,stroke:#4B2BD6
@@ -69,6 +71,7 @@ flowchart LR
 
 - A skill holds a workflow. The facts of a repository (project, fields, labels, issue forms) stay in that repository's `docs/workflow.md`.
 - `arcorbis-github` holds skills adapted from `github/awesome-copilot`, whose MIT license is in its `NOTICE`.
+- `arcorbis-documentation` works with `developer-docs`, which gives the structure of a page. Its rules on diagrams are adapted from `TheDivic/technical-writer`, whose MIT license is in its `NOTICE`.
 - The skills of `arcorbis-workflow` call GitHub through the `gh` commands of `references/`, REST first.
 
 ### Release
@@ -94,6 +97,7 @@ flowchart LR
 | `arcorbis-workflow` | [`plugins/arcorbis-workflow`](plugins/arcorbis-workflow), this repository, all rights reserved |
 | `arcorbis-api` | [`plugins/arcorbis-api`](plugins/arcorbis-api), this repository, all rights reserved |
 | `arcorbis-observability` | [`plugins/arcorbis-observability`](plugins/arcorbis-observability), this repository, all rights reserved |
+| `arcorbis-documentation` | [`plugins/arcorbis-documentation`](plugins/arcorbis-documentation), this repository, all rights reserved |
 | `gh-stack` | [`github/gh-stack`](https://github.com/github/gh-stack), MIT |
 | `gh-pr-artifact` | [`github/gh-pr-artifact`](https://github.com/github/gh-pr-artifact), MIT |
 | `unslop` | [`heydamir/unslop`](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0. It has no release, so its pin is a commit of `main` |
