@@ -52,7 +52,7 @@ What moves, is nested, follows an order or changes state has its figure, beside 
 
 ## Named statements
 
-`**Définition** (flux chiffré).` Each statement has a name, unique in the course, and no number: a number goes stale at the first change of order, and so does a section or an exercise with one (owner, 2026-12-29). The text calls a statement by its name: « d'après l'hypothèse d'authenticité », « la remarque sur la lecture au fil de l'eau ». A section is called by a link on its title.
+`**Définition** (flux chiffré).` Each statement has a name, unique in the course, and no number: a number goes stale at the first change of order, and so does a section or an exercise with one (owner, 2026-12-29). **The text says the fact again, then names the statement** (owner, 2026-12-30): « les octets qui n'entrent pas dans le tampon sont jetés ([fenêtre sûre](#fenêtre-et-tampon)) », and not « la proposition sur la fenêtre sûre le prévoit ». A proof can use the name alone, with half a sentence on what it states. After a formal statement, one plain sentence, « Autrement dit », says it with the values of the example.
 
 | Kind | Holds |
 |---|---|
@@ -97,6 +97,7 @@ A « Notes » section says where each idea comes from, who found it, what came b
 - [ ] No number in a title, a statement, an exercise or a reference.
 - [ ] Every term is in the vocabulary or defined before it is used, and every symbol is in the notations, with the initial of its French word.
 - [ ] At each pronoun, its noun is the subject of the sentence before.
+- [ ] Open three sections in the middle: each one is clear to somebody who did not read the ones above.
 - [ ] Every statement has its proof, its idea of proof or its reference.
 - [ ] The values of the example come from a run, and an other session finds them again.
 - [ ] `humanizer-fr`, then `stop-slop-fr`, find nothing left to change.
