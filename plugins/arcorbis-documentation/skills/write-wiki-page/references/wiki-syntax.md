@@ -1,6 +1,6 @@
 # What Wiki.js shows
 
-Seen in a browser, with the official image and nothing added.
+Seen in a browser, with the official image and the finishing step of `arcorbis/homelab-infra`, `wiki/render.js`.
 
 | Form | Shown |
 |---|---|
@@ -15,6 +15,9 @@ Seen in a browser, with the official image and nothing added.
 | A block `diagram` | yes, and the editor opens it again |
 | A list with `{.links-list}` | yes: one card for each link. `[Titre *sous-titre*](/chemin)` |
 | `<details>`, footnotes, tables, task lists | yes |
+| `**Définition** (nom).` and the other kinds of statement | in a box, with the block announced by a colon. The kinds are in [academic.md](academic.md) |
+| A summary at the top | made from the titles, for a course and for a long page on a phone |
+| A title `Images`, `Cookie`, `Forms`, `Links` or another property of a page in a browser | **no anchor**: no link reaches it. `check --all` finds it. Use another word |
 | Tabs, `{.tabset}` | yes |
 | A comment `<!-- ... -->` | kept in the source, not shown |
 | PlantUML, Kroki | off: they send the text to a public server |

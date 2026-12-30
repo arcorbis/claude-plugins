@@ -57,7 +57,7 @@ One real failure per page, short: the date, how long and the effect, then the si
 The notes of a university lecture, for a developer who never studied the subject, in the prose of [academic.md](academic.md). **As long as the subject needs:** several thousand words are normal, and a long subject makes several pages.
 
 1. **Introduction.** A real problem of the project, the question that it raises, the history of the subject in a paragraph, what the reader can demonstrate or do at the end, and the prerequisites as links.
-2. **Notations.**
+2. **Vocabulaire,** a table of the terms, then **Notations** when the course has symbols.
 3. **The theory**, in as many sections as there are notions: a small example, the difficulty, the naive answer and what breaks it, the definition, the construction, its properties with their proofs and a figure, down to the messages, the fields and the states.
 4. **A worked example** with real values.
 5. **Étude de cas.** The files of the project that use it, read with the notions of the course: which definition each choice instantiates, and which hypothesis it relies on.
