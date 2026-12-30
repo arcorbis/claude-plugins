@@ -1,4 +1,4 @@
-# The four kinds of page
+# The kinds of page
 
 | Kind | Folder | It holds | Template |
 |---|---|---|---|
@@ -6,10 +6,11 @@
 | Maintenance | `/maintenance` | the commands | `assets/maintenance.md` |
 | Décision | `/decisions` | the choices and the refused options | `assets/decision.md` |
 | Cours | `/cours` | the theory of a technology | `assets/cours.md` |
+| Incident | `/incidents` | a real failure, from its sign to its rule | `assets/incident.md` |
 
-A page explains, operates, justifies or teaches. The three others are one link away.
+A page explains, operates, justifies, teaches or tells. The others are one link away.
 
-**A front page** (`/`, `/maintenance`, `/decisions`, `/cours`) is the exception: general words, and links to the pages under it. It explains nothing.
+**A front page** (`/`, `/maintenance`, `/decisions`, `/cours`, `/incidents`) is the exception: general words, and links to the pages under it. It explains nothing.
 
 ```md
 - [Réseau *Machines, adresses, pare-feu*](/architecture/reseau)
@@ -38,6 +39,17 @@ One section per decision, from the oldest to the one in force: the question, the
 - « Raison non écrite » when no source gives the reason. « Déduit : » before an inference.
 - A reason that the owner gave later is his, with the date when he gave it.
 - A table compares the options when there are three or more.
+
+## Incident
+
+One real failure per page, short: the date, how long and the effect, then the sign, the cause, the correction and the rule.
+
+- **It happened.** A defect that a review found before anyone met it is not an incident.
+- **The sign comes first,** with the exact message. The reader has the same one in front of them, and does not know the cause yet.
+- **The mechanism stays in its course,** and the commands in their guide. The page tells what happened, and links.
+- **The facts have a source.** « Non écrite » for a duration that nobody noted, « inconnue » for a cause that nobody proved, « Déduit : » before an inference.
+- **Nobody is at fault.** The page names a program, a setting or a missing check, never a person.
+- Its date goes under its title on the page `/incidents`, and the guide and the architecture of the part that failed link to it.
 
 ## Cours
 
