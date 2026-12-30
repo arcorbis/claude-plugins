@@ -32,6 +32,12 @@
       "source": "./plugins/arcorbis-github"
     },
     {
+      "name": "arcorbis-documentation",
+      "description": "The rules of the wiki of the arcorbis organization: the four kinds of page, the academic prose of the courses, links and sources, diagrams, and the syntax that Wiki.js shows.",
+      "author": { "name": "arcorbis", "url": "https://github.com/arcorbis" },
+      "source": "./plugins/arcorbis-documentation"
+    },
+    {
       "name": "gh-stack",
       "description": "Skill for the gh-stack GitHub CLI extension: stacked pull requests, from creation to merge.",
       "license": "MIT",

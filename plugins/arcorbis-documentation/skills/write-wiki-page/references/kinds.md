@@ -1,0 +1,57 @@
+# The four kinds of page
+
+| Kind | Folder | It holds | Template |
+|---|---|---|---|
+| Architecture | `/architecture` | the parts and how they fit | `assets/architecture.md` |
+| Maintenance | `/maintenance` | the commands | `assets/maintenance.md` |
+| Décision | `/decisions` | the choices and the refused options | `assets/decision.md` |
+| Cours | `/cours` | the theory of a technology | `assets/cours.md` |
+
+A page explains, operates, justifies or teaches. The three others are one link away.
+
+**A front page** (`/`, `/maintenance`, `/decisions`, `/cours`) is the exception: general words, and links to the pages under it. It explains nothing.
+
+```md
+- [Réseau *Machines, adresses, pare-feu*](/architecture/reseau)
+{.links-list}
+```
+
+## Architecture
+
+What it is, in two sentences. A diagram. Each part and its role. The path of one request or one datum, from end to end. What happens when each part fails, in a table: panne, effet, signe, retour. Then the links to the decisions, the courses and the commands. The page has no command to run.
+
+## Maintenance
+
+One task or one symptom per page. When to use it. What it needs: the machine, the user, the access. Numbered steps, one command each, ready to paste, with the expected output in a second block. How to check the result. How to go back. What to do when a step fails, with the real message.
+
+- Each command says on which machine and as which user it runs.
+- A value to replace is written `<comme ceci>`, and the page says where to read it.
+- A command that changes, stops or deletes something has a `{.is-danger}` or `{.is-warning}` quote before it.
+- A command that changes something is never run to check the page. The code says what it does.
+- A diagnosis that branches has a flowchart.
+
+## Décision
+
+One section per decision, from the oldest to the one in force: the question, the choice, its date and who took it, the reasons that were written at the time, each refused option with its reason, what was tried then dropped, what replaced it, the consequences, the sources.
+
+- Follow a decision to its last word. A later issue often replaces an earlier one. Say at the top of the section when it is no longer in force, with a link to the one that is.
+- « Raison non écrite » when no source gives the reason. « Déduit : » before an inference.
+- A reason that the owner gave later is his, with the date when he gave it.
+- A table compares the options when there are three or more.
+
+## Cours
+
+The notes of a university lecture, for a developer who never studied the subject, in the prose of [academic.md](academic.md). **As long as the subject needs:** several thousand words are normal, and a long subject makes several pages.
+
+1. **Introduction.** A real problem of the project, the question that it raises, the history of the subject in a paragraph, what the reader can demonstrate or do at the end, and the prerequisites as links.
+2. **Notations.**
+3. **The theory**, in as many sections as there are notions: a small example, the difficulty, the naive answer and what breaks it, the definition, the construction, its properties with their proofs and a figure, down to the messages, the fields and the states.
+4. **A worked example** with real values.
+5. **Étude de cas.** The files of the project that use it, read with the notions of the course: which definition each choice instantiates, and which hypothesis it relies on.
+6. **Analyse.** What is guaranteed, under which hypotheses, the known attacks, the failures, the cost.
+7. **Alternatives.** What the project could have used, compared on the properties of the course, with a link to the decision.
+8. **Erreurs fréquentes.** Statements that look true, each one refuted.
+9. **Exercices**, with their corrections.
+10. **Notes** and **Références**.
+
+The reader solves the exercises with the page alone.

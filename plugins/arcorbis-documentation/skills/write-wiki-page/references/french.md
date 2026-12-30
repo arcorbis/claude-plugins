@@ -1,0 +1,31 @@
+# French prose
+
+This file is for every page. A course also follows [academic.md](academic.md), which wins.
+
+- **Present tense, active voice, sentences that follow from each other.** A sentence of ten words after another, without a link, reads like notes: join the cause and its effect.
+- **Paragraphs for an explanation, a list for steps or for things of one kind.** No bold to underline an idea.
+- **Tutoiement in a maintenance guide only:** « Lance la commande », « tu vois ». An architecture page and a decision are impersonal.
+- **Name the actor.** A person or a running program acts. A file, a setting or a document contains, lists or describes: « Terraform lit le fichier et crée la zone », not « le fichier crée la zone ».
+- **Plain words.** « pour », not « afin de » ; « utiliser », not « tirer parti de ». No metaphor, no image, no praise: « puissant », « robuste », « simplement » go away.
+- **No filler.** « Il est important de noter que », « en effet », « bien évidemment », a conclusion that repeats the page.
+- **No mark of generated text.** The skill `humanizer-fr` lists them: « ce n'est pas X, c'est Y », a last line that repeats, three items by habit, a dash as a link. Run it on the text before the write.
+- **State facts.** Give the number, the name, the message. « rapide » becomes « 40 ms ».
+- **One term per concept**, on every page. Define it where it first appears.
+- **English stays** for identifiers, commands, messages of a program and terms without a common French word: *runner*, *rebase*, *tunnel*, *commit*. Put the term in italics once, with its meaning, then write it plain.
+
+| Write | Not |
+|---|---|
+| dépôt | repository, repo |
+| conteneur | container |
+| clé d'accès (*passkey*) | passkey alone |
+| sauvegarde | backup |
+| restauration | restore |
+| jeton | token |
+| pare-feu | firewall |
+| serveur mandataire (*proxy*) | proxy alone, at the first use |
+| condensat (*hash*) | hash alone, at the first use |
+| mise à jour | update, upgrade |
+
+- **Typography.** « guillemets français », a space before `:`, `;`, `?` and `!`, accents on capital letters, sentence case in titles. Straight quotes in code.
+- **Titles** are what a reader searches: « Restaurer une copie », not « La résurrection des données ».
+- **Numbers** in French form: `1 234,5`, `40 %`, `10 Gio`.

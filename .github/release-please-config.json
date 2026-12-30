@@ -45,6 +45,16 @@
           "jsonpath": "$.version"
         }
       ]
+    },
+    "plugins/arcorbis-documentation": {
+      "component": "arcorbis-documentation",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }
