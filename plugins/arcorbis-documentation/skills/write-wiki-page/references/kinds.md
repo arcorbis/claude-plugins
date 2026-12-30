@@ -39,6 +39,7 @@ One section per decision, from the oldest to the one in force: the question, the
 - « Raison non écrite » when no source gives the reason. « Déduit : » before an inference.
 - A reason that the owner gave later is his, with the date when he gave it.
 - A table compares the options when there are three or more.
+- A choice that fits in a sentence is a line of the table « Petites décisions », at the end of the page, by date. A choice that another one rests on, or that somebody could want to take again, has its section.
 
 ## Incident
 
