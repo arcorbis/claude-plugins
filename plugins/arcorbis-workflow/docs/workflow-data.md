@@ -55,6 +55,7 @@ The project URL is the one value with no default. A skill resolves it in this or
 | Shell scripts | Header, Sections, Functions, Reason, Main part, Lines, Existing script | How a shell script is written, so that a person understands it on a first read. | `take-step` |
 | Hard rules | one list | What a skill never does. A repository can add to the list, not remove from it. | every skill |
 | Milestone closing | Closes when, Closing line, Closes, Epic, Milestone table | When and how a milestone and an epic close. | `close-milestone` |
+| Milestone closing | Documentation | The skill that writes a page of the wiki and the commands that name the stale pages, write one and check them all. `none` when the project has no wiki. | `close-milestone`, `plan-epic` |
 | Release | Release flow | How a closed milestone reaches a release: the branches, the merge method and the release tool. | `close-milestone` |
 
 The sections Agents, Step delivery, Shell scripts, Milestone closing and Release are read by `take-step` and `close-milestone`. `read-issue` and `persist-decision` do not read them.

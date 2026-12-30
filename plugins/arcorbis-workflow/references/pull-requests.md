@@ -111,6 +111,15 @@ done
 jq -s 'add' pr-*.json
 ```
 
+## List the files of a pull request
+
+One `<owner>/<repo>/<path>` per line. A renamed file gives its two names, because a page can cite the old one.
+
+```sh
+gh api --paginate "repos/$REPO/pulls/$NUMBER/files?per_page=100" \
+  --jq '.[] | (.filename, .previous_filename // empty)' | sed "s|^|$REPO/|" | sort -u
+```
+
 ## Read the closing references of a body
 
 Drop fenced code blocks first, then match the closing keywords. The result is `owner/repo#n` or `#n` for the repository of the pull request.
