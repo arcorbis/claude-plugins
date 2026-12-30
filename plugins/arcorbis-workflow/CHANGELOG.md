@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-workflow-v1.6.0...arcorbis-workflow-v1.7.0) (2026-12-30)
+
+
+### Features
+
+* **arcorbis-workflow:** update the wiki before an epic closes ([#124](https://github.com/arcorbis/claude-plugins/issues/124)) ([d0690e7](https://github.com/arcorbis/claude-plugins/commit/d0690e7ac5fa1fb19ce0395e118f8f936c05df22))
+
 ## [1.6.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-workflow-v1.5.0...arcorbis-workflow-v1.6.0) (2026-12-26)
 
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.0](https://github.com/arcorbis/claude-plugins/compare/v1.10.0...v1.11.0) (2026-12-30)
+
+
+### Features
+
+* **arcorbis-documentation:** write the rules of the wiki pages ([#123](https://github.com/arcorbis/claude-plugins/issues/123)) ([1562253](https://github.com/arcorbis/claude-plugins/commit/1562253f28d43799c3f69ebac326c83b4a9df0af))
+* **arcorbis-workflow:** update the wiki before an epic closes ([#124](https://github.com/arcorbis/claude-plugins/issues/124)) ([d0690e7](https://github.com/arcorbis/claude-plugins/commit/d0690e7ac5fa1fb19ce0395e118f8f936c05df22))
+* **marketplace:** add the skills of documentation, French prose and courses ([#122](https://github.com/arcorbis/claude-plugins/issues/122)) ([dd347b0](https://github.com/arcorbis/claude-plugins/commit/dd347b0d8f92985f422e96aa2f53416bb8f76e1b))
+
 ## [1.10.0](https://github.com/arcorbis/claude-plugins/compare/v1.9.0...v1.10.0) (2026-12-29)
 
 
