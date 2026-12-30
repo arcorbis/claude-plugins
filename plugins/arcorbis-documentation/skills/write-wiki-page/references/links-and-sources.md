@@ -14,7 +14,7 @@
 
 ## Sources
 
-The page starts with a comment, which the reader does not see. `stale` reads it to find the pages that a change makes old.
+The page starts with a comment, which the reader does not see. `stale` reads it to find the pages that a change makes old, and `moved` reads it to find the files that are gone.
 
 ```md
 <!-- sources
@@ -24,7 +24,7 @@ The page starts with a comment, which the reader does not see. `stale` reads it 
 -->
 ```
 
-- List each file and each issue that a claim of the page rests on, and no other.
+- List each file and each issue that a claim of the page rests on, and no other. The only wildcard is `/**`, at the end.
 - Cite a primary source in a footnote, where the claim is: `[^rfc]`. The section « Sources » lists them again, with one line on what each brings. A course uses references by key instead: see [academic.md](academic.md).
 - Open a source before citing it. A source that could not be opened is not cited.
 - When two sources disagree, the code that runs wins, and the page says so when the reader could meet the other.

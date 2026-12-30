@@ -111,6 +111,19 @@ done
 jq -s 'add' pr-*.json
 ```
 
+## List the pull requests of an epic
+
+One `<owner>/<repo>#<number>` per line, from a file `issues.txt` with one `<owner>/<repo>#<number>` per issue of the epic. The history of an issue holds every pull request that mentions it, in every repository that the reader can open.
+
+```sh
+sed 's|^\(.*\)#\(.*\)$|repos/\1/issues/\2/timeline?per_page=100|' issues.txt |
+  xargs -P 6 -I {} gh api --paginate {} --jq '
+    .[] | select(.event == "cross-referenced") | .source.issue
+    | select(.pull_request.merged_at) | "\(.repository.full_name)#\(.number)"' | sort -u
+```
+
+A pull request that names no issue is not in this list. When the epic had a project branch, add those that the [merge of its branch](#list-the-pull-requests-merged-into-a-branch) brought.
+
 ## List the files of a pull request
 
 One `<owner>/<repo>/<path>` per line. A renamed file gives its two names, because a page can cite the old one.

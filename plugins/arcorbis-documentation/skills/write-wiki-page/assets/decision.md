@@ -28,6 +28,12 @@
 
 **Sources :** <liens vers les issues et les PR>
 
+## Petites décisions
+
+| Date | Décision | Source |
+|---|---|---|
+| <date> | <le choix>. **Écarté :** <option> : <raison> | <lien> |
+
 ## Voir aussi
 
 - **Architecture :** <liens>

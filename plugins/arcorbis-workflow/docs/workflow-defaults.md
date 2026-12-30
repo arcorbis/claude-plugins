@@ -278,7 +278,7 @@ Read by `close-milestone`.
 | Closes | the milestone issue, then its GitHub milestone in each repository that holds a step once it has no open issue |
 | Epic | closed with one line naming its milestones when its last milestone issue closes |
 | Milestone table | the milestone is marked done and its issue linked in the milestone table of the epic |
-| Documentation | the wiki of the organization: the skill `write-wiki-page` of the plugin `arcorbis-documentation`, and `wiki/page.mjs` of `arcorbis/homelab-infra`, whose `stale` names the pages to read again, `write` writes one, and `check --all` checks them all |
+| Documentation | the wiki of the organization: the skill `write-wiki-page` of the plugin `arcorbis-documentation`, and `wiki/page.mjs` of `arcorbis/homelab-infra`, whose `stale` names the pages to read again, `search` finds a text in them, `write` writes one, `check --all` checks them all, and `moved` names the files that a page cites and that are gone |
 
 ## Release
 
