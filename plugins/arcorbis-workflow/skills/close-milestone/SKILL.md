@@ -27,6 +27,7 @@ The key Documentation of the defaults names the skill that writes a page and the
 4. For each file that no page cites, decide whether a reader needs it: a part, a command, a setting or an alert goes in the page of its subject. A file that no reader needs is left out, and the report says so.
 5. Write each decision of the epic in the page of decisions of its subject, from the comments "Decision (owner, …)" of its issues: the choice, its date, its reason, the refused options with theirs, and what it replaced.
 6. For a technology that the project did not have before, write its course, or create one issue for it when the course is long.
-7. Run the check of every page. It must pass before the epic closes.
+7. For a failure that somebody met during the epic, write its page of incident: its sign, its cause, its correction and its rule.
+8. Run the check of every page. It must pass before the epic closes.
 
 The Hard rules of the defaults apply.
