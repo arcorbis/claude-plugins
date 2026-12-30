@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-workflow-v1.7.0...arcorbis-workflow-v1.8.0) (2026-12-30)
+
+
+### Features
+
+* **arcorbis-documentation:** write the page of an incident ([#133](https://github.com/arcorbis/claude-plugins/issues/133)) ([5fcd05a](https://github.com/arcorbis/claude-plugins/commit/5fcd05aef468af527e28148bd70cbc13dc900c2a))
+
 ## [1.7.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-workflow-v1.6.0...arcorbis-workflow-v1.7.0) (2026-12-30)
 
 
