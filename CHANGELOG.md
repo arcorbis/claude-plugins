@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/arcorbis/claude-plugins/compare/v1.9.0...v1.10.0) (2026-12-29)
+
+
+### Features
+
+* **marketplace:** add the unslop plugin ([#121](https://github.com/arcorbis/claude-plugins/issues/121)) ([3bc3ab6](https://github.com/arcorbis/claude-plugins/commit/3bc3ab6e04cf6d086a6b20574fbf526103748684))
+
 ## [1.9.0](https://github.com/arcorbis/claude-plugins/compare/v1.8.0...v1.9.0) (2026-12-26)
 
 
