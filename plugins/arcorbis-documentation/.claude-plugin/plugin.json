@@ -1,6 +1,6 @@
 {
   "name": "arcorbis-documentation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The rules of the wiki of the arcorbis organization: the four kinds of page, French prose, links and sources, diagrams, and the syntax that Wiki.js shows.",
   "author": {
     "name": "arcorbis",

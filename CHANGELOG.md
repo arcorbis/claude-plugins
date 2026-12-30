@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/arcorbis/claude-plugins/compare/v1.11.0...v1.12.0) (2026-12-30)
+
+
+### Features
+
+* **arcorbis-documentation:** write the page of an incident ([#133](https://github.com/arcorbis/claude-plugins/issues/133)) ([5fcd05a](https://github.com/arcorbis/claude-plugins/commit/5fcd05aef468af527e28148bd70cbc13dc900c2a))
+
 ## [1.11.0](https://github.com/arcorbis/claude-plugins/compare/v1.10.0...v1.11.0) (2026-12-30)
 
 
