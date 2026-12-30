@@ -10,13 +10,20 @@
 
 À l'issue de ce cours, on sait <démontrer, calculer ou construire quelque chose de précis>. On suppose connus <liens vers les cours prérequis>.
 
+## Vocabulaire
+
+| Terme | Sens |
+|---|---|
+| <terme simple> | <ce que c'est, en une phrase, avec un exemple s'il aide> |
+| <terme composé> | <une phrase qui n'emploie que les termes au-dessus> |
+
 ## Notations
 
-<Un paragraphe, ou un tableau si elles sont plus de cinq. Chaque symbole, son type et son unité.>
+<Seulement s'il y a des symboles. Une phrase, ou un tableau au-delà de trois. Chaque symbole est l'initiale du mot français, avec son sens et son unité.>
 
 ## <Première notion>
 
-<Un exemple tout petit, aux valeurs qui tiennent dans la tête : ce qui s'y passe, sans encore nommer la notion.>
+**Exemple** (<nom>). <Un cas tout petit, aux valeurs qui tiennent dans la tête : ce qui s'y passe, sans encore nommer la notion.>
 
 <La difficulté. La construction naïve. Le cas de cet exemple, ou l'attaque, qui la met en échec.>
 

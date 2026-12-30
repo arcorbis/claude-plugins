@@ -10,13 +10,24 @@ The skill `stop-slop-fr` holds the register of a French academic text, with its 
 
 ## Voice
 
-- **« On » for the reasoning, « nous » for a choice of the author.** Never « tu », « vous » or « je ». An exercise uses the infinitive: « Montrer que », « Calculer ».
+- **« On » is the reader of the course, and nobody else:** « on note », « on suppose ». The administrator, the attacker, the browser and Budget have their names. « Nous » is for a choice of the author. Never « tu », « vous » or « je ». An exercise uses the infinitive: « Montrer que », « Calculer ».
 - **Present tense**, also for a result of the past: « Hoang et al. démontrent ».
 - **Sentences that lean on each other.** Each one takes up something of the one before. A run of short sentences without a link reads like notes.
 - **Paragraphs of four to eight sentences, one argument each.** The first sentence says what is at stake, the others reason, and the last one gives the consequence or opens the next question.
 - **No list in the reasoning.** A list serves an algorithm, the steps of a protocol or a set of cases. If the ideas have a logical link, the link is written.
 - **No bold in the text.** Bold is for the head of a statement. A notion is in italics at its definition, and there only.
 - **A title names a notion** in a few words: « Flux chiffré », not « Pourquoi découper ? ».
+
+## The terms before the text
+
+A section `## Vocabulaire` follows the introduction (owner, 2026-12-30): a table `| Terme | Sens |` of five to twelve terms that a developer outside the subject does not know. One sentence per term, with an example when it helps, from the simplest to the most composed: a term uses only the terms above it. The programs and the conventions of the examples come after the table.
+
+`## Notations` comes next, for the mathematical symbols alone, and disappears when there are none.
+
+- **A variable is the initial of the French word that it stands for** (owner, 2026-12-30): $t$ a *travail*, $T$ the set of the *travaux*, $a$ an *attente*, $c$ a *clé*. Lower case for one thing, upper case for the set or the total.
+- One symbol keeps one meaning in the course. When two words share an initial, the rarer one takes an index, a prime or another letter of its word.
+- The same notion has the same symbol in every course: key $c$ ($c_s$ secret, $c_p$ public), message $m$, digest $e(m)$, duration $d$, window $f$, size $t$, probability $p$, number $n$.
+- These stay: $\Delta$, $\lambda$, $x$, $y$, $n$, $i$, $k$ as a rank, the names of functions, and a notation that a cited standard imposes. The notations say so when a letter is not an initial. $o$ and $l$ alone read as 0 and 1.
 
 ## Example first, then the definition
 
@@ -50,10 +61,12 @@ What moves, is nested, follows an order or changes state has its figure, beside 
 | Proposition, théorème, lemme | a statement that can be proved, with its hypotheses. *Théorème* is for the main result |
 | Preuve | right after, and it ends with □. A proof too long is replaced by its idea and the reference of the full one |
 | Algorithme | inputs, outputs, steps in an ordered list. Its correctness, then its cost |
-| Exemple | an instance with values |
+| Exemple | an instance with values. It is a statement, and never a section `### Exemple` |
 | Remarque | what the statement does not say, or a frequent confusion |
 
-Notations have a section of their own before their first use, and one symbol keeps one meaning in the whole course. `$...$` holds every symbol, in the text too.
+The wiki puts each statement in a box: the paragraph that starts with its kind in bold, and the block that this paragraph announces with a colon. A statement of several paragraphs is a quote, each line with `> `. A proof is set apart from `*Preuve.*` to its □. A real quotation is a quote too. The wiki also makes the summary at the top of the page, from its titles: do not write one. `check` refuses a course without its vocabulary, a statement without a name, a proof without □ and bold at the start of an ordinary paragraph.
+
+`$...$` holds every symbol, in the text too.
 
 ## The worked example
 
@@ -82,7 +95,8 @@ A « Notes » section says where each idea comes from, who found it, what came b
 - [ ] Take out the headings and the statements. The text that is left still reasons from its start to its end.
 - [ ] Every notion has its simple example before its definition, and every mechanism its figure.
 - [ ] No number in a title, a statement, an exercise or a reference.
-- [ ] Every notion is defined before it is used, and every symbol is in the notations.
+- [ ] Every term is in the vocabulary or defined before it is used, and every symbol is in the notations, with the initial of its French word.
+- [ ] At each pronoun, its noun is the subject of the sentence before.
 - [ ] Every statement has its proof, its idea of proof or its reference.
 - [ ] The values of the example come from a run, and an other session finds them again.
 - [ ] `humanizer-fr`, then `stop-slop-fr`, find nothing left to change.

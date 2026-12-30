@@ -5,6 +5,16 @@ This file is for every page. A course also follows [academic.md](academic.md), w
 - **Present tense, active voice, sentences that follow from each other.** A sentence of ten words after another, without a link, reads like notes: join the cause and its effect.
 - **Paragraphs for an explanation, a list for steps or for things of one kind.** No bold to underline an idea.
 - **Tutoiement in a maintenance guide only:** « Lance la commande », « tu vois ». An architecture page and a decision are impersonal.
+- **Every sentence has a sure subject** (owner, 2026-12-30: « on est pas sur du sujet de la phrase »). A pronoun takes up the subject of the sentence before, and only when no other noun of its gender and number stands between them. Otherwise write the noun again: the repetition is wanted.
+
+  | Write | Not |
+  |---|---|
+  | Un nom de domaine s'écrit de la feuille vers la racine. Les parties de ce nom s'appellent des étiquettes, et un point sépare deux étiquettes. | Un nom s'écrit de la feuille vers la racine, et ses parties, les étiquettes, sont séparées par des points. |
+  | Les programmes omettent souvent le point final. | On l'omet souvent, et il existe toujours. |
+  | Rien n'annonçait la panne. | Rien ne le disait. |
+
+- **« Ce », « cela » and « rien » do not carry a sentence alone:** « cette règle », « ce retard ». « On » is not a way to hide who acts.
+- **No sentence to guess:** « Le prix se lit au même endroit », « Le reste suit ». State the fact.
 - **Name the actor.** A person or a running program acts. A file, a setting or a document contains, lists or describes: « Terraform lit le fichier et crée la zone », not « le fichier crée la zone ».
 - **Plain words.** « pour », not « afin de » ; « utiliser », not « tirer parti de ». No metaphor, no image, no praise: « puissant », « robuste », « simplement » go away.
 - **No filler.** « Il est important de noter que », « en effet », « bien évidemment », a conclusion that repeats the page.

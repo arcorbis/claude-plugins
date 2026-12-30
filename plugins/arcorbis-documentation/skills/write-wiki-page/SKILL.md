@@ -1,6 +1,6 @@
 ---
 name: write-wiki-page
-description: 'The rules of the pages of the arcorbis wiki (owner decisions, 2026-12-27 and 2026-12-29). Use before writing, changing or reviewing a page of the wiki: a page of architecture, a maintenance guide, a decision with its refused options, a course, or the account of a failure. It also covers the diagrams, the links, the sources and the syntax of Wiki.js. Not for a README, an issue or a pull request.'
+description: 'The rules of the pages of the arcorbis wiki (owner decisions, 2026-12-27 to 2026-12-30). Use before writing, changing or reviewing a page of the wiki: a page of architecture, a maintenance guide, a decision with its refused options, a course, or the account of a failure. It also covers the diagrams, the links, the sources and the syntax of Wiki.js. Not for a README, an issue or a pull request.'
 ---
 # write-wiki-page
 
@@ -50,6 +50,7 @@ A correction on one page is a rule for all of them (owner, 2026-12-29). Without 
 - [ ] Each command was run, or was copied from the file that it names, or carries `<!-- à essayer -->`.
 - [ ] Each command that changes, stops or deletes something says so before its block.
 - [ ] No version number, date of « aujourd'hui », « nouveau », « prévu » or « bientôt ».
+- [ ] Each sentence has a sure subject: at each pronoun, the reader knows the noun without going back.
 - [ ] A title or a heading names its subject in a few words: « Réseau », « Restaurer Budget ». Not a sentence, not a question, not « Pourquoi… » or « Comment… » (owner, 2026-12-29). `check` refuses them.
 - [ ] No table or line that lists the questions the page answers.
 - [ ] Each drawing opens in the editor of the wiki. An image of a drawing is refused.
