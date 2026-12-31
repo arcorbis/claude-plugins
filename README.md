@@ -32,7 +32,7 @@ flowchart LR
     api["arcorbis-api<br/>api-design"]
     observability["arcorbis-observability<br/>logging"]
     githubSkills["arcorbis-github<br/>github-actions-hardening,<br/>diagnose-ci-gate, secret-scanning"]
-    documentation["arcorbis-documentation<br/>write-wiki-page"]
+    documentation["arcorbis-documentation<br/>read-wiki, write-wiki-page"]
     defaults["workflow-defaults.md"]
     references["references/<br/>gh calls"]
   end
@@ -71,7 +71,7 @@ flowchart LR
 
 - A skill holds a workflow. The facts of a repository (project, fields, labels, issue forms) stay in that repository's `docs/workflow.md`.
 - `arcorbis-github` holds skills adapted from `github/awesome-copilot`, whose MIT license is in its `NOTICE`.
-- `arcorbis-documentation` works with the six third-party skills on writing. `developer-docs` gives the structure of a page, `humanizer-fr` and `stop-slop-fr` correct its French, and the three skills for courses give its examples and its exercises. Its rules on diagrams are adapted from `TheDivic/technical-writer`, whose MIT license is in its `NOTICE`.
+- `read-wiki` of `arcorbis-documentation` reads the wiki before a work, and `write-wiki-page` keeps it up to date. The second works with the six third-party skills on writing. `developer-docs` gives the structure of a page, `humanizer-fr` and `stop-slop-fr` correct its French, and the three skills for courses give its examples and its exercises. Its rules on diagrams are adapted from `TheDivic/technical-writer`, whose MIT license is in its `NOTICE`.
 - The skills of `arcorbis-workflow` call GitHub through the `gh` commands of `references/`, REST first.
 
 ### Release
