@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.13.0](https://github.com/arcorbis/claude-plugins/compare/v1.12.0...v1.13.0) (2026-12-31)
+
+
+### Features
+
+* **arcorbis-documentation:** give a course its terms, and each sentence a sure subject ([#138](https://github.com/arcorbis/claude-plugins/issues/138)) ([cd6b98f](https://github.com/arcorbis/claude-plugins/commit/cd6b98f93229dba0dc701d6f9b951ce661e592d3))
+* **arcorbis-workflow:** bring the wiki up to date step by step at the close of an epic ([#137](https://github.com/arcorbis/claude-plugins/issues/137)) ([729bdbc](https://github.com/arcorbis/claude-plugins/commit/729bdbcf9b01bcb5e873e15e8ac1493de57dc0d9))
+* **documentation:** add the user guide as a kind of page ([#141](https://github.com/arcorbis/claude-plugins/issues/141)) ([5c67c03](https://github.com/arcorbis/claude-plugins/commit/5c67c031fd7abfe3e2d50f4dd439ce26656c432c))
+
 ## [1.12.0](https://github.com/arcorbis/claude-plugins/compare/v1.11.0...v1.12.0) (2026-12-30)
 
 
