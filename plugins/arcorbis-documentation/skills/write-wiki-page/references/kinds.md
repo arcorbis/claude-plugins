@@ -7,10 +7,11 @@
 | Décision | `/decisions` | the choices and the refused options | `assets/decision.md` |
 | Cours | `/cours` | the theory of a technology | `assets/cours.md` |
 | Incident | `/incidents` | a real failure, from its sign to its rule | `assets/incident.md` |
+| Guide | `/guide` | the gestures of the person who uses an application | `assets/guide.md` |
 
-A page explains, operates, justifies, teaches or tells. The others are one link away.
+A page explains, operates, justifies, teaches, tells or accompanies. The others are one link away.
 
-**A front page** (`/`, `/maintenance`, `/decisions`, `/cours`, `/incidents`) is the exception: general words, and links to the pages under it. It explains nothing.
+**A front page** (`/`, `/guide`, `/maintenance`, `/decisions`, `/cours`, `/incidents`) is the exception: general words, and links to the pages under it. It explains nothing.
 
 ```md
 - [Réseau *Machines, adresses, pare-feu*](/architecture/reseau)
@@ -51,6 +52,22 @@ One real failure per page, short: the date, how long and the effect, then the si
 - **The facts have a source.** « Non écrite » for a duration that nobody noted, « inconnue » for a cause that nobody proved, « Déduit : » before an inference.
 - **Nobody is at fault.** The page names a program, a setting or a missing check, never a person.
 - Its date goes under its title on the page `/incidents`, and the guide and the architecture of the part that failed link to it.
+
+## Guide
+
+One situation of everyday life per page, for the person who uses an application and never opens a terminal (owner, 2026-12-30). It starts from what happened, « tu as déplacé de l'argent », not from the screen that records it. The page has no command: those are in the maintenance guide.
+
+1. **The situation**, in one or two sentences, with an invented example that the whole page follows.
+2. **Avant de commencer.** What must exist already, with a link to the page that creates it.
+3. **Étapes.** Numbered, one click or one field each.
+4. **Résultat.** Which figures move, by how much, and which ones do not.
+5. **Corriger.** How to amend the entry, and how to take it back.
+6. **À éviter.** The mistake that gives a wrong figure, when there is one.
+
+- **Each label is the one of the screen**, in bold, letter for letter. A button that shows only an icon is described: « le bouton **+** ». Read the label in the translation file or on the screen, never in the documentation of the project, which ages.
+- **Each step was played** on a demonstration of the application with invented data, never on the data of the owner. Read the figures before and after: they are the section « Résultat ». What the page says without having been played carries `<!-- à essayer -->`.
+- **Every amount and every name is invented.** No real account, amount, merchant or employer.
+- The front page `/guide` lists the pages by situation, not by screen.
 
 ## Cours
 

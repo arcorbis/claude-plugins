@@ -4,7 +4,7 @@ This file is for every page. A course also follows [academic.md](academic.md), w
 
 - **Present tense, active voice, sentences that follow from each other.** A sentence of ten words after another, without a link, reads like notes: join the cause and its effect.
 - **Paragraphs for an explanation, a list for steps or for things of one kind.** No bold to underline an idea.
-- **Tutoiement in a maintenance guide only:** « Lance la commande », « tu vois ». An architecture page and a decision are impersonal.
+- **Tutoiement in a maintenance guide and in a user guide only:** « Lance la commande », « tu vois ». An architecture page and a decision are impersonal.
 - **Every sentence has a sure subject** (owner, 2026-12-30). A pronoun takes up the subject of the sentence before, and only when no other noun of its gender and number stands between them. Otherwise write the noun again: the repetition is wanted.
 
   | Write | Not |
