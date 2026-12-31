@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-documentation-v1.2.0...arcorbis-documentation-v1.3.0) (2026-12-31)
+
+
+### Features
+
+* **documentation:** read the wiki before a work ([#145](https://github.com/arcorbis/claude-plugins/issues/145)) ([4429896](https://github.com/arcorbis/claude-plugins/commit/44298963762b3c73269b366bf2d98aaf7e051838))
+
 ## [1.2.0](https://github.com/arcorbis/claude-plugins/compare/arcorbis-documentation-v1.1.0...arcorbis-documentation-v1.2.0) (2026-12-31)
 
 
