@@ -1,7 +1,7 @@
 {
   "name": "arcorbis-documentation",
   "version": "1.2.0",
-  "description": "The rules of the wiki of the arcorbis organization: the four kinds of page, French prose, links and sources, diagrams, and the syntax that Wiki.js shows.",
+  "description": "The wiki of the arcorbis organization: how to read it before a work, and its rules: the kinds of page, French prose, links and sources, diagrams, and the syntax that Wiki.js shows.",
   "author": {
     "name": "arcorbis",
     "url": "https://github.com/arcorbis"
